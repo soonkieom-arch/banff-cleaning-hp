@@ -22,6 +22,8 @@ import {
   FAQ_ITEMS,
   REGIONAL_REPORTS,
 } from './data/banffData';
+import logoBanff from './assets/logo-banff.jpg';
+import logoPet from './assets/logo-pet.png';
 
 export function App() {
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
@@ -130,9 +132,9 @@ export function App() {
               <div className="lg:col-span-5">
                 <div className="bg-white/90 backdrop-blur-sm p-6 sm:p-8 rounded-3xl border-2 border-banff-mint shadow-xl">
                   <div className="grid grid-cols-2 gap-4 items-center">
-                    <div className="flex flex-col items-center text-center p-3 rounded-2xl bg-banff-ice border border-banff-mint/60">
+                  <div className="flex flex-col items-center text-center p-3 rounded-2xl bg-banff-ice border border-banff-mint/60">
                       <img
-                        src="/images/logo-banff.jpg"
+                        src={logoBanff}
                         alt="BANFF HOME & CAFE CLEANING 공식 로고"
                         className="w-28 h-28 sm:w-36 sm:h-36 object-contain rounded-xl"
                       />
@@ -146,7 +148,7 @@ export function App() {
 
                     <div className="flex flex-col items-center text-center p-3 rounded-2xl bg-banff-ice border border-banff-mint/60">
                       <img
-                        src="/images/logo-pet.png"
+                        src={logoPet}
                         alt="BANFF PET CLEANING 공식 로고"
                         className="w-28 h-28 sm:w-36 sm:h-36 object-contain rounded-xl"
                       />

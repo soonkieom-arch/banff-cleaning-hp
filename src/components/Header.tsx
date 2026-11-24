@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Phone, MessageCircle, Menu, X } from 'lucide-react';
 import { SITE_CONFIG } from '../data/banffData';
+import logoBanff from '../assets/logo-banff.jpg';
 
 export const Header: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -19,7 +20,7 @@ export const Header: React.FC = () => {
         {/* 브랜드 로고 영역 */}
         <a href="#hero" className="flex items-center gap-3 group">
           <img
-            src="/images/logo-banff.jpg"
+            src={logoBanff}
             alt="BANFF CLEANING 로고"
             className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl object-cover border border-banff-navy/15 shadow-xs"
           />
