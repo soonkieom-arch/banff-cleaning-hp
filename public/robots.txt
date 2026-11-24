@@ -1,0 +1,20 @@
+User-agent: *
+Allow: /
+
+# 주요 AI 검색 및 국내외 검색 엔진 크롤러 명시적 허용
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+Sitemap: https://banffcleaning.vercel.app/sitemap.xml
