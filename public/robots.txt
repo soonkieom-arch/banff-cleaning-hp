@@ -17,4 +17,4 @@ Allow: /
 User-agent: Yeti
 Allow: /
 
-Sitemap: https://banffcleaning.vercel.app/sitemap.xml
+Sitemap: https://banffcleaning.co.kr/sitemap.xml
