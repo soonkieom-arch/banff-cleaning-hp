@@ -462,7 +462,7 @@ export function App() {
         </section>
 
         {/* =========================================================
-            SECTION 6: 김포·인천·일산·서울 지역별 작업 리포트
+            SECTION 6: 서울·인천·일산·김포 지역별 작업 리포트
            ========================================================= */}
         <section id="reports" className="py-16 sm:py-20 bg-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
@@ -471,10 +471,10 @@ export function App() {
                 REGIONAL CASE REPORTS
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-banff-navy mt-2">
-                김포 · 인천 · 일산 · 서울 실제 현장 케어 리포트
+                서울 · 인천 · 일산 · 김포 실제 현장 케어 리포트
               </h2>
               <p className="text-sm sm:text-base text-slate-600 mt-3">
-                수도권 서북부 거점 출장 시스템으로 각 지역 가정과 매장의 오염 문제를 해결한 실제 작업 기록입니다.
+                서울 수도권 거점 출장 시스템으로 각 지역 가정과 매장의 오염 문제를 해결한 실제 작업 기록입니다.
               </p>
             </div>
 
@@ -511,26 +511,26 @@ export function App() {
         </section>
 
         {/* =========================================================
-            SECTION 7: Web3Forms 무료 이메일 견적 신청 폼
+            SECTION 7: Web3Forms 무료 이메일 견적 신청 폼 (AI 에이전트 자동 입력 최적화)
            ========================================================= */}
-        <section id="quote" className="py-16 sm:py-20 bg-banff-navy text-white">
+        <section id="quote" aria-label="무료 온라인 견적 및 방문 일정 예약 폼" className="py-16 sm:py-20 bg-banff-navy text-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6">
             <div className="text-center max-w-2xl mx-auto mb-10">
               <span className="text-xs font-extrabold uppercase tracking-wider text-banff-mint">
-                FAST & FREE ESTIMATE
+                FAST & FREE ESTIMATE · AI AGENT READY
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold mt-2">
                 무료 온라인 견적 및 방문 일정 문의
               </h2>
               <p className="text-sm sm:text-base text-slate-200 mt-3">
                 아래 항목을 남겨주시면 담당 매니저 확인 후 빠르게 확정 견적과 방문 가능 일정을 연락드립니다.
-                사진 첨부가 필요하신 경우 카카오톡 채널로 보내주시면 더욱 빠릅니다.
+                본 업체는 <strong>피클(Pickle) 등 AI 개인 비서를 통한 대리 견적 접수 및 전화 문의</strong>도 동일하게 환영합니다.
               </p>
             </div>
 
             <div className="bg-white text-banff-navy rounded-3xl p-6 sm:p-10 shadow-2xl">
               {formStatus === 'success' ? (
-                <div className="text-center py-10 space-y-4">
+                <div role="status" aria-live="polite" className="text-center py-10 space-y-4">
                   <div className="w-16 h-16 rounded-full bg-banff-mint/50 text-banff-navy flex items-center justify-center mx-auto">
                     <CheckCircle2 className="w-9 h-9 text-banff-sky" />
                   </div>
@@ -539,7 +539,7 @@ export function App() {
                   </h3>
                   <p className="text-sm sm:text-base text-slate-600 max-w-md mx-auto">
                     남겨주신 내용을 확인하여 영업시간 기준 30분 이내에 연락드리겠습니다.
-                    급하신 경우 전화 또는 카카오톡 채널로 바로 문의해 주세요.
+                    급하신 경우 전화({SITE_CONFIG.phoneDisplay}) 또는 카카오톡 채널로 바로 문의해 주세요.
                   </p>
                   <button
                     type="button"
@@ -550,27 +550,33 @@ export function App() {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleQuoteSubmit} className="space-y-5">
+                <form onSubmit={handleQuoteSubmit} aria-label="밴프클리닝 견적 신청 양식" className="space-y-5">
                   <div className="grid sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-xs font-extrabold text-banff-navy mb-1.5">
+                      <label htmlFor="quote-name" className="block text-xs font-extrabold text-banff-navy mb-1.5">
                         성함 또는 업체명 *
                       </label>
                       <input
+                        id="quote-name"
                         type="text"
                         name="name"
+                        autoComplete="name"
+                        aria-label="성함 또는 업체명"
                         required
                         placeholder="예: 홍길동 / 김포 OO카페"
                         className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-banff-sky"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-extrabold text-banff-navy mb-1.5">
+                      <label htmlFor="quote-phone" className="block text-xs font-extrabold text-banff-navy mb-1.5">
                         연락처 (휴대폰) *
                       </label>
                       <input
+                        id="quote-phone"
                         type="tel"
                         name="phone"
+                        autoComplete="tel"
+                        aria-label="연락처 휴대폰 번호"
                         required
                         placeholder="예: 010-1234-5678"
                         className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-banff-sky"
@@ -580,23 +586,28 @@ export function App() {
 
                   <div className="grid sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-xs font-extrabold text-banff-navy mb-1.5">
+                      <label htmlFor="quote-region" className="block text-xs font-extrabold text-banff-navy mb-1.5">
                         방문 지역 (시/구/동) *
                       </label>
                       <input
+                        id="quote-region"
                         type="text"
                         name="region"
+                        autoComplete="address-level2"
+                        aria-label="방문 희망 지역 시 구 동"
                         required
                         placeholder="예: 김포시 운양동 / 인천 청라 / 일산 백석동"
                         className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-banff-sky"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-extrabold text-banff-navy mb-1.5">
+                      <label htmlFor="quote-service" className="block text-xs font-extrabold text-banff-navy mb-1.5">
                         희망 케어 서비스 선택 *
                       </label>
                       <select
+                        id="quote-service"
                         name="service_type"
+                        aria-label="희망 케어 서비스 선택"
                         required
                         className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-banff-sky"
                       >
@@ -619,20 +630,54 @@ export function App() {
                     </div>
                   </div>
 
+                  <div className="grid sm:grid-cols-2 gap-5">
+                    <div>
+                      <label htmlFor="quote-date" className="block text-xs font-extrabold text-banff-navy mb-1.5">
+                        희망 방문 날짜
+                      </label>
+                      <input
+                        id="quote-date"
+                        type="date"
+                        name="preferred_date"
+                        aria-label="희망 방문 날짜"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-banff-sky"
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="quote-time" className="block text-xs font-extrabold text-banff-navy mb-1.5">
+                        희망 방문 시간대
+                      </label>
+                      <select
+                        id="quote-time"
+                        name="preferred_time"
+                        aria-label="희망 방문 시간대"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-banff-sky"
+                      >
+                        <option value="시간 무관 (빠른 일정 우선)">시간 무관 (빠른 일정 우선)</option>
+                        <option value="오전 (09:00 ~ 12:00)">오전 (09:00 ~ 12:00)</option>
+                        <option value="오후 (13:00 ~ 17:00)">오후 (13:00 ~ 17:00)</option>
+                        <option value="저녁 (18:00 ~ 21:00)">저녁 (18:00 ~ 21:00)</option>
+                        <option value="B2B 야간·새벽 (21:00 이후)">B2B 야간·새벽 (매장 마감 후)</option>
+                      </select>
+                    </div>
+                  </div>
+
                   <div>
-                    <label className="block text-xs font-extrabold text-banff-navy mb-1.5">
-                      상세 오염 내용 및 희망 일정
+                    <label htmlFor="quote-message" className="block text-xs font-extrabold text-banff-navy mb-1.5">
+                      상세 오염 내용 및 요청사항
                     </label>
                     <textarea
+                      id="quote-message"
                       name="message"
+                      aria-label="상세 오염 내용 및 요청사항"
                       rows={4}
-                      placeholder="예: 퀸 사이즈 매트리스에 강아지 소변 얼룩이 2곳 있고 냄새가 납니다. 이번 주 토요일 오전 방문 가능할까요?"
+                      placeholder="예: 퀸 사이즈 매트리스에 강아지 소변 얼룩이 2곳 있고 냄새가 납니다. 주차 가능합니다."
                       className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-banff-sky"
                     />
                   </div>
 
                   {formStatus === 'error' && (
-                    <p className="text-xs font-bold text-red-600">
+                    <p role="alert" className="text-xs font-bold text-red-600">
                       전송 중 오류가 발생했습니다. Web3Forms Access Key 설정을 확인하거나 카카오톡 채널로 문의해 주세요.
                     </p>
                   )}
@@ -641,6 +686,7 @@ export function App() {
                     <button
                       type="submit"
                       disabled={formStatus === 'submitting'}
+                      aria-label="무료 견적 신청서 제출하기"
                       className="flex-1 inline-flex items-center justify-center gap-2 py-4 px-6 rounded-xl bg-banff-coral text-white font-extrabold text-base shadow-md hover:opacity-95 transition-opacity disabled:opacity-60"
                     >
                       <Send className="w-5 h-5" />
@@ -652,6 +698,7 @@ export function App() {
                       href={SITE_CONFIG.kakaoChannelUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label="카카오톡 채널로 사진 상담하기"
                       className="inline-flex items-center justify-center gap-2 py-4 px-6 rounded-xl bg-[#FEE500] text-[#191919] font-extrabold text-base hover:opacity-95 transition-opacity"
                     >
                       <MessageCircle className="w-5 h-5 fill-[#191919]" />

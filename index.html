@@ -12,27 +12,42 @@
       name="keywords"
       content="밴프클리닝, BANFF CLEANING, BANFF PET CLEANING, 매트리스청소, 소파청소, 강아지오줌냄새제거, 고양이소변청소, 김포매트리스청소, 일산소파청소, 인천매트리스청소, 카페의자청소"
     />
+    <link rel="canonical" href="https://banffcleaning.co.kr/" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://banffcleaning.co.kr/" />
     <meta property="og:title" content="밴프클리닝 (BANFF CLEANING & PET CARE)" />
     <meta
       property="og:description"
       content="고온 스팀 살균 + 미국 전문 바이오 효소 분해 + 고압 습식 추출 4단계 공정. 투명한 정찰제 가격표 확인 및 원클릭 견적 상담."
     />
-    <meta property="og:image" content="/images/logo-banff.jpg" />
+    <meta property="og:image" content="https://banffcleaning.co.kr/images/logo-banff.jpg" />
 
-    <!-- AI 검색 에이전트용 Schema.org JSON-LD 구조화 데이터 -->
+    <!-- AI 검색 및 행동형 에이전트(Pickle 등)용 Schema.org JSON-LD 구조화 데이터 -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
           {
             "@type": "HomeAndConstructionBusiness",
-            "@id": "https://banffcleaning.co.kr#business",
+            "@id": "https://banffcleaning.co.kr/#business",
             "name": "밴프클리닝 (BANFF CLEANING / BANFF PET CLEANING)",
             "alternateName": ["밴프클리닝", "밴프펫클리닝", "BANFF CLEANING", "BANFF PET CLEANING"],
-            "description": "가정용 매트리스·소파·카페·숙박시설 B2B 케어 및 반려동물 소변·오염 바이오 효소 습식 추출 전문 클리닝 브랜드",
+            "url": "https://banffcleaning.co.kr",
+            "telephone": "+82-10-3119-4546",
+            "description": "가정용 매트리스·소파·카페·숙박시설 B2B 케어 및 반려동물 소변·오염 바이오 효소 습식 추출 전문 클리닝 브랜드. AI 개인 비서의 전화 문의 및 온라인 견적 예약을 공식 지원합니다.",
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+                "opens": "08:00",
+                "closes": "22:00"
+              }
+            ],
+            "sameAs": [
+              "https://blog.naver.com/banff_pet_cleaning"
+            ],
             "areaServed": [
               { "@type": "City", "name": "김포시" },
               { "@type": "City", "name": "인천광역시" },
@@ -40,13 +55,77 @@
               { "@type": "City", "name": "고양시 일산서구" },
               { "@type": "City", "name": "서울특별시" }
             ],
-            "priceRange": "₩50,000 - ₩250,000",
-            "knowsAbout": [
-              "매트리스 습식 클리닝",
-              "패브릭 및 아쿠아클린 소파 세탁",
-              "반려동물 소변 요산 결정 바이오 효소 분해",
-              "카페 의자 및 숙박업소 B2B 정기 침구 케어",
-              "고온 스팀 살균 및 UV 소변 얼룩 정밀 진단"
+            "priceRange": "₩60,000 - ₩180,000",
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "밴프클리닝 표준 케어 서비스",
+              "itemListElement": [
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "반려동물 소변(요산) 바이오 집중 케어",
+                    "description": "365nm UV 탐지 + 미국 전문 바이오 효소 분해 + 고압 습식 추출"
+                  },
+                  "priceSpecification": {
+                    "@type": "PriceSpecification",
+                    "minPrice": "80000",
+                    "maxPrice": "180000",
+                    "priceCurrency": "KRW"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "매트리스 습식 + 140℃ 고온 스팀 케어",
+                    "description": "슈퍼싱글/퀸/킹/라지킹 양면 케어 및 피톤치드 항균 포함"
+                  },
+                  "priceSpecification": {
+                    "@type": "PriceSpecification",
+                    "minPrice": "60000",
+                    "maxPrice": "100000",
+                    "priceCurrency": "KRW"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "패브릭·아쿠아클린·천연가죽 소파 클리닝",
+                    "description": "3인용~4인용 이상 생활 얼룩·피지 오염 습식 추출 및 보습 코팅"
+                  },
+                  "priceSpecification": {
+                    "@type": "PriceSpecification",
+                    "minPrice": "80000",
+                    "maxPrice": "160000",
+                    "priceCurrency": "KRW"
+                  }
+                }
+              ]
+            },
+            "potentialAction": [
+              {
+                "@type": "ReserveAction",
+                "name": "온라인 무료 견적 및 방문 일정 예약",
+                "target": {
+                  "@type": "EntryPoint",
+                  "urlTemplate": "https://banffcleaning.co.kr/#quote",
+                  "actionPlatform": [
+                    "http://schema.org/DesktopWebPlatform",
+                    "http://schema.org/MobileWebPlatform"
+                  ]
+                },
+                "result": {
+                  "@type": "Reservation",
+                  "name": "밴프클리닝 방문 케어 견적 접수"
+                }
+              },
+              {
+                "@type": "CommunicateAction",
+                "name": "전화 상담 및 AI 비서 문의",
+                "target": "tel:+82-10-3119-4546"
+              }
             ]
           },
           {
@@ -66,6 +145,14 @@
                 "acceptedAnswer": {
                   "@type": "Answer",
                   "text": "고출력 진공 추출 장비로 수분을 90% 이상 회수하므로, 실내 환기 및 제습기·에어컨 가동 기준 평균 3~5시간 이내에 뽀송하게 건조되어 당일 취침 및 사용이 가능합니다."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "출장 가능 지역과 추가 출장비 기준은 어떻게 되나요?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "김포 전지역, 인천(검단·청라·송도·계양·부평), 고양 일산(동구·서구), 서울 강서·양천·마포·영등포 권역은 기본 출장비 0원으로 방문합니다."
                 }
               }
             ]
