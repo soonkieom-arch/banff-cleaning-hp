@@ -144,8 +144,32 @@ export interface RegionalReportItem {
   imageKey?: 'hanam-dog';
 }
 
+export interface ProcessGalleryItem {
+  imageKey: string;
+  label: string;
+}
+
+export interface RegionalReportItem {
+  id: string;
+  region: string;
+  category: string;
+  title: string;
+  summary: string;
+  metrics: string;
+  blogUrl?: string;
+  leftImageKey?: string;
+  leftBadge?: string;
+  rightImageKey?: string;
+  rightBadge?: string;
+  detailProblem?: string;
+  detailSolution?: string;
+  detailResult?: string;
+  gallery?: ProcessGalleryItem[];
+}
+
 export const REGIONAL_REPORTS: RegionalReportItem[] = [
   {
+    id: 'hanam-dog-sofa',
     region: '경기 하남시',
     category: 'BANFF PET CLEANING',
     title: '그레이 패브릭 소파 강아지 소변 얼룩·악취 바이오 케어',
@@ -153,9 +177,27 @@ export const REGIONAL_REPORTS: RegionalReportItem[] = [
       '좌방석과 등받이 틈새에 스며든 반려견 소변 자국을 HEPA 건식 집진 후 미국 바이오 효소 분해, 고온 스팀 살균 및 고압 습식 추출로 오염수까지 완벽 회수.',
     metrics: '고압 습식 추출 · 암모니아 악취 제로',
     blogUrl: 'https://blog.naver.com/banffcleanning/224442333292',
-    imageKey: 'hanam-dog',
+    leftImageKey: 'hanam-before1',
+    leftBadge: '작업 전 오염 상태',
+    rightImageKey: 'hanam-water',
+    rightBadge: '습식 추출 오염수 확인',
+    detailProblem:
+      '반려견이 패브릭 소파 좌방석과 등받이 봉제선 틈새에 반복적으로 소변을 보아 넓게 얼룩이 번지고 암모니아 지린내가 심하게 배어 있던 상태였습니다.',
+    detailSolution:
+      '1) 고출력 HEPA 건식 장비로 섬유 속 반려견 털·각질·먼지를 1차 집진 → 2) 미국 전문 바이오 효소를 스펀지 심부까지 침투시켜 요산 결정 분해 → 3) 140℃ 고온 스팀 살균 후 고압 습식 추출기로 우유빛 오염수를 반복 회수했습니다.',
+    detailResult:
+      '스펀지 심부에 고여 있던 소변 오염수와 암모니아 악취 성분이 습식 추출 탱크로 깨끗하게 회수되어 냄새 재발 없이 산뜻하게 복원되었습니다.',
+    gallery: [
+      { imageKey: 'hanam-before1', label: '작업 전 1: 등받이·방석 틈새 소변 얼룩' },
+      { imageKey: 'hanam-before2', label: '작업 전 2: 좌방석 봉제선 스며든 오염 자국' },
+      { imageKey: 'hanam-hepa', label: '1단계: HEPA 건식 집진 필터 포집 오염물' },
+      { imageKey: 'hanam-steam', label: '2·3단계: 바이오 효소 침투 및 고온 스팀 살균' },
+      { imageKey: 'hanam-extract', label: '4단계: 고압 습식 추출 노즐 심부 세척' },
+      { imageKey: 'hanam-water', label: '추출 결과: 소파 내부에서 회수된 탁한 오염수' },
+    ],
   },
   {
+    id: 'incheon-cheongna-sofa',
     region: '인천 청라국제도시 (경서동)',
     category: 'BANFF CLEANING (B2C)',
     title: '4인 아쿠아클린 소파 음료·생활 오염 고온 스팀 추출',
@@ -164,6 +206,7 @@ export const REGIONAL_REPORTS: RegionalReportItem[] = [
     metrics: '80분 소요 · 발수 보호 마감',
   },
   {
+    id: 'ilsan-cafe-b2b',
     region: '고양 일산동구 (정발산·백석동)',
     category: 'BANFF CLEANING (B2B)',
     title: '로스터리 카페 패브릭 의자 24석 & 붙박이 소파 케어',
@@ -172,6 +215,7 @@ export const REGIONAL_REPORTS: RegionalReportItem[] = [
     metrics: '야간 작업 · 세금계산서 발행',
   },
   {
+    id: 'seoul-magok-pet',
     region: '서울 강서구 (마곡동)',
     category: 'BANFF PET CLEANING',
     title: '노령견 배변 실수 라지킹 매트리스 & 대형 러그 패키지',

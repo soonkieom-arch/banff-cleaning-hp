@@ -12,6 +12,9 @@ import {
   Home,
   PawPrint,
   Clock,
+  X,
+  ExternalLink,
+  ZoomIn,
 } from 'lucide-react';
 import { Header } from './components/Header';
 import { MobileFloatingBar } from './components/MobileFloatingBar';
@@ -21,17 +24,31 @@ import {
   FOUR_STEP_PROCESS,
   FAQ_ITEMS,
   REGIONAL_REPORTS,
+  type RegionalReportItem,
 } from './data/banffData';
 import logoBanff from './assets/logo-banff.jpg';
 import logoPet from './assets/logo-pet.png';
-import hanamDogImg from './assets/reports/hanam-dog-urine.jpg';
+
+// 하남시 현장 사진 에셋 임포트 (src/assets/reports/ 폴더 내 파일명 일치 필수)
+import hanamBefore1Img from './assets/reports/hanam-1-before1.jpg';
+import hanamBefore2Img from './assets/reports/hanam-2-before2.jpg';
+import hanamHepaImg from './assets/reports/hanam-3-hepa.jpg';
+import hanamSteamImg from './assets/reports/hanam-4-steam.jpg';
+import hanamExtractImg from './assets/reports/hanam-5-extract.jpg';
+import hanamWaterImg from './assets/reports/hanam-6-water.jpg';
 
 const REPORT_IMAGES: Record<string, string> = {
-  'hanam-dog': hanamDogImg,
+  'hanam-before1': hanamBefore1Img,
+  'hanam-before2': hanamBefore2Img,
+  'hanam-hepa': hanamHepaImg,
+  'hanam-steam': hanamSteamImg,
+  'hanam-extract': hanamExtractImg,
+  'hanam-water': hanamWaterImg,
 };
 
 export function App() {
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [selectedReport, setSelectedReport] = useState<RegionalReportItem | null>(null);
 
   const handleQuoteSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -448,7 +465,7 @@ export function App() {
         </section>
 
         {/* =========================================================
-            SECTION 6: 지역별 실제 케어 리포트
+            SECTION 6: 지역별 실제 케어 리포트 (현장 사진 비교 & 상세 모달)
            ========================================================= */}
         <section id="reports" className="py-14 sm:py-18 bg-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
@@ -462,60 +479,101 @@ export function App() {
             </div>
 
             <div className="grid md:grid-cols-2 gap-6">
-              {REGIONAL_REPORTS.map((report, idx) => (
-                <article
-                  key={idx}
-                  className="rounded-2xl border border-slate-200 bg-banff-ice/40 overflow-hidden flex flex-col justify-between hover:border-banff-sky transition-colors"
-                >
-                  <div>
-                    {report.imageKey && REPORT_IMAGES[report.imageKey] && (
-                      <div className="relative h-52 sm:h-60 w-full bg-slate-100 overflow-hidden">
-                        <img
-                          src={REPORT_IMAGES[report.imageKey]}
-                          alt={`${report.region} ${report.title} 현장 작업 사진`}
-                          className="w-full h-full object-cover"
-                        />
-                        <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded-md bg-banff-navy/85 text-white text-[11px] font-bold">
-                          실제 현장 습식 추출 공정
-                        </span>
-                      </div>
-                    )}
+              {REGIONAL_REPORTS.map((report) => {
+                const hasCompareImages =
+                  report.leftImageKey &&
+                  report.rightImageKey &&
+                  REPORT_IMAGES[report.leftImageKey] &&
+                  REPORT_IMAGES[report.rightImageKey];
 
-                    <div className="p-6 pb-4">
-                      <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                        <span className="inline-flex items-center gap-1 text-xs font-extrabold text-banff-navy bg-banff-mint/60 px-2.5 py-1 rounded-md">
-                          <MapPin className="w-3.5 h-3.5 text-banff-navy" />
-                          {report.region}
-                        </span>
-                        <span className="text-xs font-bold text-banff-sky">{report.category}</span>
-                      </div>
-                      <h3 className="text-base sm:text-lg font-extrabold text-banff-navy">
-                        {report.title}
-                      </h3>
-                      <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-                        {report.summary}
-                      </p>
-                    </div>
-                  </div>
+                return (
+                  <article
+                    key={report.id}
+                    className="rounded-2xl border border-slate-200 bg-banff-ice/40 overflow-hidden flex flex-col justify-between hover:border-banff-sky transition-colors shadow-xs"
+                  >
+                    <div>
+                      {/* 좌·우 현장 비교 이미지 */}
+                      {hasCompareImages && (
+                        <div
+                          onClick={() => setSelectedReport(report)}
+                          className="grid grid-cols-2 gap-0.5 bg-slate-300 cursor-pointer group relative"
+                        >
+                          <div className="relative h-48 sm:h-56 overflow-hidden bg-slate-100">
+                            <img
+                              src={REPORT_IMAGES[report.leftImageKey!]}
+                              alt={`${report.region} ${report.leftBadge || '작업 전'}`}
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            />
+                            <span className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md bg-slate-900/80 text-white text-[11px] font-extrabold">
+                              {report.leftBadge || '작업 전'}
+                            </span>
+                          </div>
+                          <div className="relative h-48 sm:h-56 overflow-hidden bg-slate-100">
+                            <img
+                              src={REPORT_IMAGES[report.rightImageKey!]}
+                              alt={`${report.region} ${report.rightBadge || '추출 결과'}`}
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            />
+                            <span className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md bg-banff-sky text-white text-[11px] font-extrabold">
+                              {report.rightBadge || '추출 결과'}
+                            </span>
+                          </div>
+                          <div className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/75 text-white text-[11px] font-bold flex items-center gap-1">
+                            <ZoomIn className="w-3.5 h-3.5 text-banff-mint" />
+                            <span>클릭하여 공정 사진 {report.gallery?.length || 0}장 모두 보기</span>
+                          </div>
+                        </div>
+                      )}
 
-                  <div className="px-6 pb-5 pt-3 border-t border-slate-200/80 flex items-center justify-between gap-2 text-xs font-bold text-banff-navy">
-                    <div className="flex items-center gap-1.5">
-                      <Sparkles className="w-4 h-4 text-banff-coral shrink-0" />
-                      <span>{report.metrics}</span>
+                      <div className="p-6 pb-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                          <span className="inline-flex items-center gap-1 text-xs font-extrabold text-banff-navy bg-banff-mint/60 px-2.5 py-1 rounded-md">
+                            <MapPin className="w-3.5 h-3.5 text-banff-navy" />
+                            {report.region}
+                          </span>
+                          <span className="text-xs font-bold text-banff-sky">{report.category}</span>
+                        </div>
+                        <h3 className="text-base sm:text-lg font-extrabold text-banff-navy">
+                          {report.title}
+                        </h3>
+                        <p className="text-sm text-slate-600 mt-2 leading-relaxed">
+                          {report.summary}
+                        </p>
+                      </div>
                     </div>
-                    {report.blogUrl && (
-                      <a
-                        href={report.blogUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-banff-sky hover:underline shrink-0"
-                      >
-                        블로그 상세보기 →
-                      </a>
-                    )}
-                  </div>
-                </article>
-              ))}
+
+                    <div className="px-6 pb-5 pt-3 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-banff-navy">
+                      <div className="flex items-center gap-1.5">
+                        <Sparkles className="w-4 h-4 text-banff-coral shrink-0" />
+                        <span>{report.metrics}</span>
+                      </div>
+
+                      <div className="flex items-center gap-3">
+                        {report.detailSolution && (
+                          <button
+                            type="button"
+                            onClick={() => setSelectedReport(report)}
+                            className="px-3 py-1.5 rounded-lg bg-banff-navy text-white hover:bg-banff-sky transition-colors"
+                          >
+                            현장 사진·상세 보기
+                          </button>
+                        )}
+                        {report.blogUrl && (
+                          <a
+                            href={report.blogUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-banff-sky hover:underline"
+                          >
+                            <span>블로그 원문</span>
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -719,6 +777,111 @@ export function App() {
           </div>
         </section>
       </main>
+
+      {/* =========================================================
+          실제 작업 상세 모달 팝업 (작업 전 사진 및 공정·오염수 추출 갤러리)
+         ========================================================= */}
+      {selectedReport && (
+        <div
+          onClick={() => setSelectedReport(null)}
+          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white text-banff-navy rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-banff-mint"
+          >
+            {/* 모달 상단 헤더 */}
+            <div className="sticky top-0 z-10 bg-white/95 backdrop-blur-xs px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-4">
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-extrabold bg-banff-mint/70 text-banff-navy px-2.5 py-0.5 rounded-md">
+                    {selectedReport.region}
+                  </span>
+                  <span className="text-xs font-bold text-banff-sky">{selectedReport.category}</span>
+                </div>
+                <h3 className="text-lg sm:text-xl font-extrabold text-banff-navy mt-1">
+                  {selectedReport.title}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedReport(null)}
+                aria-label="상세창 닫기"
+                className="p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-banff-navy"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* 모달 본문 */}
+            <div className="p-6 space-y-6">
+              {/* 1. 상세 작업 리포트 */}
+              <div className="grid sm:grid-cols-3 gap-3 bg-banff-ice/60 p-4 rounded-2xl border border-banff-mint/70 text-xs sm:text-sm">
+                <div>
+                  <span className="font-extrabold text-banff-coral block mb-1">오염 진단</span>
+                  <p className="text-slate-700 leading-relaxed">{selectedReport.detailProblem}</p>
+                </div>
+                <div>
+                  <span className="font-extrabold text-banff-sky block mb-1">투입 공정</span>
+                  <p className="text-slate-700 leading-relaxed">{selectedReport.detailSolution}</p>
+                </div>
+                <div>
+                  <span className="font-extrabold text-banff-navy block mb-1">케어 결과</span>
+                  <p className="text-slate-700 leading-relaxed">{selectedReport.detailResult}</p>
+                </div>
+              </div>
+
+              {/* 2. 단계별 실제 현장 작업 사진 갤러리 */}
+              {selectedReport.gallery && selectedReport.gallery.length > 0 && (
+                <div>
+                  <h4 className="text-sm font-extrabold text-banff-navy mb-2.5">
+                    실제 현장 작업 전 및 공정·오염수 추출 사진 ({selectedReport.gallery.length}장)
+                  </h4>
+                  <div className="grid grid-cols-2 gap-3">
+                    {selectedReport.gallery.map((item, idx) => (
+                      <div
+                        key={idx}
+                        className="rounded-xl overflow-hidden border border-slate-200 bg-white"
+                      >
+                        <img
+                          src={REPORT_IMAGES[item.imageKey]}
+                          alt={item.label}
+                          className="w-full h-40 sm:h-48 object-cover"
+                        />
+                        <p className="p-2.5 text-xs font-bold text-banff-navy bg-slate-50">
+                          {item.label}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* 하단 액션 버튼 */}
+              <div className="flex flex-col sm:flex-row gap-2.5 pt-2 border-t border-slate-200">
+                <a
+                  href="#quote"
+                  onClick={() => setSelectedReport(null)}
+                  className="flex-1 py-3 px-5 rounded-xl bg-banff-coral text-white font-extrabold text-sm text-center"
+                >
+                  동일 증상 무료 견적 신청하기
+                </a>
+                {selectedReport.blogUrl && (
+                  <a
+                    href={selectedReport.blogUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="py-3 px-5 rounded-xl border border-banff-navy text-banff-navy font-bold text-sm inline-flex items-center justify-center gap-1.5 hover:bg-banff-ice"
+                  >
+                    <span>네이버 블로그 원문 보기</span>
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* 푸터 */}
       <footer className="bg-slate-900 text-slate-300 py-10 text-xs sm:text-sm">
