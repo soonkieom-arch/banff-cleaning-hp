@@ -134,14 +134,26 @@ export const FAQ_ITEMS = [
   },
 ];
 
-export const REGIONAL_REPORTS = [
+export interface RegionalReportItem {
+  region: string;
+  category: string;
+  title: string;
+  summary: string;
+  metrics: string;
+  blogUrl?: string;
+  imageKey?: 'hanam-dog';
+}
+
+export const REGIONAL_REPORTS: RegionalReportItem[] = [
   {
-    region: '김포 한강신도시 (운양·장기동)',
+    region: '경기 하남시',
     category: 'BANFF PET CLEANING',
-    title: '퀸 매트리스 고양이 소변 다중 오염 바이오 케어',
+    title: '그레이 패브릭 소파 강아지 소변 얼룩·악취 바이오 케어',
     summary:
-      'UV 탐지로 숨은 소변 자국 4곳 확인 후 바이오 효소 2회 침투 및 습식 추출. 암모니아 악취 제거 및 당일 건조 완료.',
-    metrics: '90분 소요 · 악취 제로 복원',
+      '좌방석과 등받이 틈새에 스며든 반려견 소변 자국을 HEPA 건식 집진 후 미국 바이오 효소 분해, 고온 스팀 살균 및 고압 습식 추출로 오염수까지 완벽 회수.',
+    metrics: '고압 습식 추출 · 암모니아 악취 제로',
+    blogUrl: 'https://blog.naver.com/banffcleanning/224442333292',
+    imageKey: 'hanam-dog',
   },
   {
     region: '인천 청라국제도시 (경서동)',

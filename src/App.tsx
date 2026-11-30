@@ -24,6 +24,11 @@ import {
 } from './data/banffData';
 import logoBanff from './assets/logo-banff.jpg';
 import logoPet from './assets/logo-pet.png';
+import hanamDogImg from './assets/reports/hanam-dog-urine.jpg';
+
+const REPORT_IMAGES: Record<string, string> = {
+  'hanam-dog': hanamDogImg,
+};
 
 export function App() {
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
@@ -443,7 +448,7 @@ export function App() {
         </section>
 
         {/* =========================================================
-            SECTION 6: 서울·인천·일산·김포 지역별 작업 리포트
+            SECTION 6: 지역별 실제 케어 리포트
            ========================================================= */}
         <section id="reports" className="py-14 sm:py-18 bg-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
@@ -456,31 +461,58 @@ export function App() {
               </h2>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-5">
+            <div className="grid md:grid-cols-2 gap-6">
               {REGIONAL_REPORTS.map((report, idx) => (
                 <article
                   key={idx}
-                  className="p-6 rounded-2xl border border-slate-200 bg-banff-ice/40 flex flex-col justify-between"
+                  className="rounded-2xl border border-slate-200 bg-banff-ice/40 overflow-hidden flex flex-col justify-between hover:border-banff-sky transition-colors"
                 >
                   <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                      <span className="inline-flex items-center gap-1 text-xs font-extrabold text-banff-navy bg-banff-mint/60 px-2.5 py-1 rounded-md">
-                        <MapPin className="w-3.5 h-3.5 text-banff-navy" />
-                        {report.region}
-                      </span>
-                      <span className="text-xs font-bold text-banff-sky">{report.category}</span>
+                    {report.imageKey && REPORT_IMAGES[report.imageKey] && (
+                      <div className="relative h-52 sm:h-60 w-full bg-slate-100 overflow-hidden">
+                        <img
+                          src={REPORT_IMAGES[report.imageKey]}
+                          alt={`${report.region} ${report.title} 현장 작업 사진`}
+                          className="w-full h-full object-cover"
+                        />
+                        <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded-md bg-banff-navy/85 text-white text-[11px] font-bold">
+                          실제 현장 습식 추출 공정
+                        </span>
+                      </div>
+                    )}
+
+                    <div className="p-6 pb-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <span className="inline-flex items-center gap-1 text-xs font-extrabold text-banff-navy bg-banff-mint/60 px-2.5 py-1 rounded-md">
+                          <MapPin className="w-3.5 h-3.5 text-banff-navy" />
+                          {report.region}
+                        </span>
+                        <span className="text-xs font-bold text-banff-sky">{report.category}</span>
+                      </div>
+                      <h3 className="text-base sm:text-lg font-extrabold text-banff-navy">
+                        {report.title}
+                      </h3>
+                      <p className="text-sm text-slate-600 mt-2 leading-relaxed">
+                        {report.summary}
+                      </p>
                     </div>
-                    <h3 className="text-base sm:text-lg font-extrabold text-banff-navy">
-                      {report.title}
-                    </h3>
-                    <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-                      {report.summary}
-                    </p>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-slate-200/80 flex items-center gap-2 text-xs font-bold text-banff-navy">
-                    <Sparkles className="w-4 h-4 text-banff-coral shrink-0" />
-                    <span>{report.metrics}</span>
+                  <div className="px-6 pb-5 pt-3 border-t border-slate-200/80 flex items-center justify-between gap-2 text-xs font-bold text-banff-navy">
+                    <div className="flex items-center gap-1.5">
+                      <Sparkles className="w-4 h-4 text-banff-coral shrink-0" />
+                      <span>{report.metrics}</span>
+                    </div>
+                    {report.blogUrl && (
+                      <a
+                        href={report.blogUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-banff-sky hover:underline shrink-0"
+                      >
+                        블로그 상세보기 →
+                      </a>
+                    )}
                   </div>
                 </article>
               ))}
