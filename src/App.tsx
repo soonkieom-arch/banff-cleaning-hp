@@ -118,6 +118,7 @@ export function App() {
                       <span>2번(통화중) {SITE_CONFIG.phoneSubDisplay}</span>
                     </a>
                   </div>
+                </div>
 
                 {/* 신뢰 배지 */}
                 <div className="grid grid-cols-3 gap-3 pt-4 border-t border-banff-navy/10 text-xs sm:text-sm font-semibold text-banff-navy">
