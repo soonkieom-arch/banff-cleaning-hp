@@ -47,18 +47,28 @@ export const Header: React.FC = () => {
           ))}
         </nav>
 
-        {/* 데스크톱 빠른 상담 버튼 */}
-        <div className="hidden md:flex items-center gap-2.5">
-          <a
-            href={SITE_CONFIG.phoneHref}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-banff-navy/20 text-banff-navy text-sm font-bold hover:bg-banff-ice transition-colors"
-          >
-            <Phone className="w-4 h-4 text-banff-sky" />
-            <span>{SITE_CONFIG.phoneDisplay}</span>
-          </a>
+        {/* 데스크톱 빠른 상담 버튼 (대표 + 통화중 보조 번호) */}
+        <div className="hidden md:flex items-center gap-2">
+          <div className="flex flex-col items-end text-xs leading-tight mr-1">
+            <a
+              href={SITE_CONFIG.phoneHref}
+              className="inline-flex items-center gap-1 font-extrabold text-banff-navy hover:text-banff-sky transition-colors"
+            >
+              <Phone className="w-3.5 h-3.5 text-banff-sky" />
+              <span>{SITE_CONFIG.phoneDisplay}</span>
+            </a>
+            <a
+              href={SITE_CONFIG.phoneSubHref}
+              className="inline-flex items-center gap-1 font-bold text-slate-600 hover:text-banff-sky transition-colors mt-0.5"
+              title="1번 번호 통화 중일 시 연결"
+            >
+              <span className="text-[10px] px-1 rounded bg-banff-ice text-banff-sky font-extrabold">통화중</span>
+              <span>{SITE_CONFIG.phoneSubDisplay}</span>
+            </a>
+          </div>
           <a
             href="#quote"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-banff-coral text-white text-sm font-bold shadow-sm hover:opacity-95 transition-opacity"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-banff-coral text-white text-sm font-bold shadow-sm hover:opacity-95 transition-opacity"
           >
             <MessageCircle className="w-4 h-4" />
             <span>무료 견적 신청</span>

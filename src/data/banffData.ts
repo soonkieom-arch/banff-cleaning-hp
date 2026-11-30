@@ -1,12 +1,14 @@
-export const SITE_CONFIG = {
+  export const SITE_CONFIG = {
     brandMain: 'BANFF CLEANING',
     brandPet: 'BANFF PET CLEANING',
     brandKo: '밴프클리닝',
-    phoneDisplay: '010-3119-4546', // 실제 대표번호로 변경
-    phoneHref: 'tel:01031194546',   // 하이픈 없는 번호로 변경
+    phoneDisplay: '010-3119-4566',
+    phoneHref: 'tel:01031194566',
+    phoneSubDisplay: '010-5661-3148',
+    phoneSubHref: 'tel:01056613148',
     kakaoChannelUrl: 'https://pf.kakao.com/_KdxgrX', // 카카오톡 채널 채팅 URL로 변경
     web3FormsAccessKey: '2c2b873c-2c26-42b4-9861-3adc7b75bff9', // 4단계에서 발급받을 키 입력
-    serviceAreas: ['김포 전지역', '인천 (청라·송도·검단·부평)', '고양 일산 (동구·서구)', '서울 강서·양천·마포·영등포'],
+    serviceAreas: ['서울특별시', '인천광역시', '고양시', '김포시'],
   };
   
   export interface PriceItem {

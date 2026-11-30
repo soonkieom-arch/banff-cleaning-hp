@@ -102,14 +102,22 @@ export function App() {
                     <MessageCircle className="w-5 h-5" />
                     <span>카톡으로 오염 사진 보내고 1분 견적받기</span>
                   </a>
-                  <a
-                    href={SITE_CONFIG.phoneHref}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-banff-navy text-white font-bold text-base shadow-sm hover:bg-banff-navy/90 transition-all"
-                  >
-                    <Phone className="w-5 h-5 text-banff-mint" />
-                    <span>전화 상담 {SITE_CONFIG.phoneDisplay}</span>
-                  </a>
-                </div>
+                  <div className="flex flex-col sm:flex-row gap-2.5">
+                    <a
+                      href={SITE_CONFIG.phoneHref}
+                      className="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-xl bg-banff-navy text-white font-bold text-sm sm:text-base shadow-sm hover:bg-banff-navy/90 transition-all"
+                    >
+                      <Phone className="w-4 h-4 text-banff-mint shrink-0" />
+                      <span>1번 {SITE_CONFIG.phoneDisplay}</span>
+                    </a>
+                    <a
+                      href={SITE_CONFIG.phoneSubHref}
+                      className="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-xl bg-white border-2 border-banff-navy text-banff-navy font-bold text-sm sm:text-base shadow-sm hover:bg-banff-ice transition-all"
+                    >
+                      <Phone className="w-4 h-4 text-banff-sky shrink-0" />
+                      <span>2번(통화중) {SITE_CONFIG.phoneSubDisplay}</span>
+                    </a>
+                  </div>
 
                 {/* 신뢰 배지 */}
                 <div className="grid grid-cols-3 gap-3 pt-4 border-t border-banff-navy/10 text-xs sm:text-sm font-semibold text-banff-navy">
@@ -728,11 +736,10 @@ export function App() {
           </div>
 
           <div className="md:text-right space-y-1.5 text-slate-400">
-            <p className="text-white font-bold">고객센터 및 긴급 출장 문의: {SITE_CONFIG.phoneDisplay}</p>
-            <p>상담 시간: 평일·주말 08:00 ~ 22:00 (B2B 야간 작업 사전 예약 가능)</p>
-            <p className="pt-2 text-xs text-slate-500">
-              © {new Date().getFullYear()} BANFF CLEANING. All rights reserved.
+            <p className="text-white font-bold">
+              대표 상담: {SITE_CONFIG.phoneDisplay} / 통화 중 직통: {SITE_CONFIG.phoneSubDisplay}
             </p>
+            <p>상담 시간: 평일·주말 08:00 ~ 22:00 (B2B 야간 작업 사전 예약 가능)</p>
           </div>
         </div>
       </footer>
