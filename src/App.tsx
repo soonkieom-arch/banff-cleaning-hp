@@ -29,13 +29,22 @@ import {
 import logoBanff from './assets/logo-banff.jpg';
 import logoPet from './assets/logo-pet.png';
 
-// 하남시 현장 사진 에셋 임포트 (src/assets/reports/ 폴더 내 파일명 일치 필수)
+// 1. 하남시 현장 사진 에셋
 import hanamBefore1Img from './assets/reports/hanam-1-before1.jpg';
 import hanamBefore2Img from './assets/reports/hanam-2-before2.jpg';
 import hanamHepaImg from './assets/reports/hanam-3-hepa.jpg';
 import hanamSteamImg from './assets/reports/hanam-4-steam.jpg';
 import hanamExtractImg from './assets/reports/hanam-5-extract.jpg';
 import hanamWaterImg from './assets/reports/hanam-6-water.jpg';
+
+// 2. 서울 강동구 고덕동 현장 사진 에셋
+import godeokBeforeImg from './assets/reports/godeok-1-before.jpg';
+import godeokAfterImg from './assets/reports/godeok-2-after.jpg';
+import godeokHepaImg from './assets/reports/godeok-3-hepa.jpg';
+import godeokSteamImg from './assets/reports/godeok-4-steam.jpg';
+import godeokBrushImg from './assets/reports/godeok-5-brush.jpg';
+import godeokExtractImg from './assets/reports/godeok-6-extract.jpg';
+import godeokWaterImg from './assets/reports/godeok-7-water.jpg';
 
 const REPORT_IMAGES: Record<string, string> = {
   'hanam-before1': hanamBefore1Img,
@@ -44,6 +53,13 @@ const REPORT_IMAGES: Record<string, string> = {
   'hanam-steam': hanamSteamImg,
   'hanam-extract': hanamExtractImg,
   'hanam-water': hanamWaterImg,
+  'godeok-before': godeokBeforeImg,
+  'godeok-after': godeokAfterImg,
+  'godeok-hepa': godeokHepaImg,
+  'godeok-steam': godeokSteamImg,
+  'godeok-brush': godeokBrushImg,
+  'godeok-extract': godeokExtractImg,
+  'godeok-water': godeokWaterImg,
 };
 
 export function App() {
@@ -511,11 +527,11 @@ export function App() {
                           <div className="relative h-48 sm:h-56 overflow-hidden bg-slate-100">
                             <img
                               src={REPORT_IMAGES[report.rightImageKey!]}
-                              alt={`${report.region} ${report.rightBadge || '추출 결과'}`}
+                              alt={`${report.region} ${report.rightBadge || '작업 후'}`}
                               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                             />
                             <span className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md bg-banff-sky text-white text-[11px] font-extrabold">
-                              {report.rightBadge || '추출 결과'}
+                              {report.rightBadge || '작업 후'}
                             </span>
                           </div>
                           <div className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/75 text-white text-[11px] font-bold flex items-center gap-1">
@@ -779,7 +795,7 @@ export function App() {
       </main>
 
       {/* =========================================================
-          실제 작업 상세 모달 팝업 (작업 전 사진 및 공정·오염수 추출 갤러리)
+          실제 작업 상세 모달 팝업 (전·후 비교 & 공정 사진 갤러리)
          ========================================================= */}
       {selectedReport && (
         <div
@@ -835,7 +851,7 @@ export function App() {
               {selectedReport.gallery && selectedReport.gallery.length > 0 && (
                 <div>
                   <h4 className="text-sm font-extrabold text-banff-navy mb-2.5">
-                    실제 현장 작업 전 및 공정·오염수 추출 사진 ({selectedReport.gallery.length}장)
+                    실제 현장 작업 전·후 및 공정·오염수 추출 사진 ({selectedReport.gallery.length}장)
                   </h4>
                   <div className="grid grid-cols-2 gap-3">
                     {selectedReport.gallery.map((item, idx) => (
@@ -846,7 +862,7 @@ export function App() {
                         <img
                           src={REPORT_IMAGES[item.imageKey]}
                           alt={item.label}
-                          className="w-full h-40 sm:h-48 object-cover"
+                          className="w-full h-44 sm:h-52 object-cover"
                         />
                         <p className="p-2.5 text-xs font-bold text-banff-navy bg-slate-50">
                           {item.label}

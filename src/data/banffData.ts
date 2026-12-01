@@ -134,16 +134,6 @@ export const FAQ_ITEMS = [
   },
 ];
 
-export interface RegionalReportItem {
-  region: string;
-  category: string;
-  title: string;
-  summary: string;
-  metrics: string;
-  blogUrl?: string;
-  imageKey?: 'hanam-dog';
-}
-
 export interface ProcessGalleryItem {
   imageKey: string;
   label: string;
@@ -197,13 +187,33 @@ export const REGIONAL_REPORTS: RegionalReportItem[] = [
     ],
   },
   {
-    id: 'incheon-cheongna-sofa',
-    region: '인천 청라국제도시 (경서동)',
-    category: 'BANFF CLEANING (B2C)',
-    title: '4인 아쿠아클린 소파 음료·생활 오염 고온 스팀 추출',
+    id: 'seoul-godeok-mattress',
+    region: '서울 강동구 (고덕동)',
+    category: 'BANFF HOME & PET CARE',
+    title: '텐셀(TENCEL) 매트리스 다중 황변·소변 얼룩 정밀 복원',
     summary:
-      '주스 얼룩과 팔걸이 피지 변색을 효소 전처리 후 140℃ 고온 스팀 추출로 원단 손상 없이 본연의 색감 복원.',
-    metrics: '80분 소요 · 발수 보호 마감',
+      '매트리스 상단 전반에 겹겹이 번진 노란 테두리 오염을 HEPA 건식 집진 후 바이오 효소 거품 브러싱, 고온 스팀 및 습식 추출로 원단 손상 없이 순백색 복원.',
+    metrics: '전·후 황변 얼룩 100% 복원 · 오염수 완벽 추출',
+    blogUrl: 'https://blog.naver.com/banffcleanning/224460050951',
+    leftImageKey: 'godeok-before',
+    leftBadge: '작업 전 (BEFORE)',
+    rightImageKey: 'godeok-after',
+    rightBadge: '작업 후 (AFTER)',
+    detailProblem:
+      '부드러운 텐셀(TENCEL) 니트 원단 매트리스 표면에 소변 및 체액 오염이 여러 차례 겹치면서 짙은 노란색 테두리(워터마크)가 넓게 고착된 상태였습니다.',
+    detailSolution:
+      '1) HEPA 건식 집진으로 섬유 속 미세먼지·각질을 제거 → 2) 얼룩 경계선 따라 바이오 효소 도포 및 고온 스팀으로 산화 색소 연화 → 3) 전용 거품 브러싱 후 고압 습식 추출 노즐로 심부 오염수를 반복 회수했습니다.',
+    detailResult:
+      '섬세한 텐셀 원단의 보풀이나 수축 없이 짙었던 황변 테두리가 흔적 없이 사라졌으며, 살균 건조 마감 후 바로 사용 가능한 상태로 복원되었습니다.',
+    gallery: [
+      { imageKey: 'godeok-before', label: '작업 전: 텐셀 매트리스 전체 다중 황변 얼룩' },
+      { imageKey: 'godeok-after', label: '작업 후: 황변 얼룩 완벽 제거 및 살균 마감' },
+      { imageKey: 'godeok-hepa', label: '1단계: HEPA 건식 집진 필터 포집 먼지·진드기' },
+      { imageKey: 'godeok-steam', label: '2단계: 바이오 효소 도포 및 고온 스팀 전처리' },
+      { imageKey: 'godeok-brush', label: '3단계: 전용 효소 거품 브러싱 얼룩 연화' },
+      { imageKey: 'godeok-extract', label: '4단계: 고압 습식 추출 노즐 심부 세척' },
+      { imageKey: 'godeok-water', label: '추출 결과: 매트리스 내부에서 회수된 오염수' },
+    ],
   },
   {
     id: 'ilsan-cafe-b2b',
