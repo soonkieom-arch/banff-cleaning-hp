@@ -90,19 +90,19 @@ export const FOUR_STEP_PROCESS = [
   },
   {
     step: 'STEP 03',
-    title: '140℃ 고온 스팀 살균 & 불림',
-    subtitle: '유해 세균 99.9% 살균 및 찌든 얼룩 연화',
+    title: '고압 습식 추출 & 오염수 즉시 회수',
+    subtitle: '심부 오염수·세제 90% 이상 즉시 회수로 당일 건조',
     description:
-      '원단 손상 없는 적정 압력의 고온 스팀으로 세균·곰팡이를 살균하고 고착된 생활 얼룩을 부드럽게 불립니다.',
-    badge: '고온 멸균',
+      '초강력 습식 추출 장비로 섬유 속 오염수와 잔여 세제를 맑은 물이 나올 때까지 반복 헹굼·회수합니다.',
+    badge: '잔여물 제로',
   },
   {
     step: 'STEP 04',
-    title: '고압 습식 추출 & 피톤치드 마감',
-    subtitle: '오염수·세제 90% 이상 즉시 회수로 당일 건조',
+    title: '140℃ 고온 스팀 멸균 & 피톤치드 마감',
+    subtitle: '건·습식 세척 후 유해 세균 99.9% 최종 고온 살균',
     description:
-      '초강력 습식 추출 장비로 오염수와 잔여 세제를 즉시 빨아들이고, 편백 피톤치드 항균 코팅으로 마무리합니다.',
-    badge: '잔여물 제로',
+      '건식·습식 세척을 모두 마친 뒤 고온 스팀으로 잔여 세균·진드기를 최종 멸균하고 편백 피톤치드로 마무리합니다.',
+    badge: '최종 고온 멸균',
   },
 ];
 
@@ -164,7 +164,7 @@ export const REGIONAL_REPORTS: RegionalReportItem[] = [
     category: 'BANFF PET CLEANING',
     title: '그레이 패브릭 소파 강아지 소변 얼룩·악취 바이오 케어',
     summary:
-      '좌방석과 등받이 틈새에 스며든 반려견 소변 자국을 HEPA 건식 집진 후 미국 바이오 효소 분해, 고온 스팀 살균 및 고압 습식 추출로 오염수까지 완벽 회수.',
+      '좌방석과 등받이 틈새에 스며든 반려견 소변 자국을 HEPA 건식 집진 후 미국 바이오 효소 분해, 고압 습식 추출 및 고온 스팀 살균으로 오염수까지 완벽 회수.',
     metrics: '고압 습식 추출 · 암모니아 악취 제로',
     blogUrl: 'https://blog.naver.com/banffcleanning/224442333292',
     leftImageKey: 'hanam-before1',
@@ -174,16 +174,16 @@ export const REGIONAL_REPORTS: RegionalReportItem[] = [
     detailProblem:
       '반려견이 패브릭 소파 좌방석과 등받이 봉제선 틈새에 반복적으로 소변을 보아 넓게 얼룩이 번지고 암모니아 지린내가 심하게 배어 있던 상태였습니다.',
     detailSolution:
-      '1) 고출력 HEPA 건식 장비로 섬유 속 반려견 털·각질·먼지를 1차 집진 → 2) 미국 전문 바이오 효소를 스펀지 심부까지 침투시켜 요산 결정 분해 → 3) 140℃ 고온 스팀 살균 후 고압 습식 추출기로 우유빛 오염수를 반복 회수했습니다.',
+      '1) 고출력 HEPA 건식 장비로 섬유 속 반려견 털·각질·먼지를 1차 집진 → 2) 미국 전문 바이오 효소를 스펀지 심부까지 침투시켜 요산 결정 분해 → 3) 고압 습식 추출기로 우유빛 오염수를 반복 회수 후 140℃ 고온 스팀으로 최종 살균 마감했습니다.',
     detailResult:
       '스펀지 심부에 고여 있던 소변 오염수와 암모니아 악취 성분이 습식 추출 탱크로 깨끗하게 회수되어 냄새 재발 없이 산뜻하게 복원되었습니다.',
     gallery: [
       { imageKey: 'hanam-before1', label: '작업 전 1: 등받이·방석 틈새 소변 얼룩' },
       { imageKey: 'hanam-before2', label: '작업 전 2: 좌방석 봉제선 스며든 오염 자국' },
       { imageKey: 'hanam-hepa', label: '1단계: HEPA 건식 집진 필터 포집 오염물' },
-      { imageKey: 'hanam-steam', label: '2·3단계: 바이오 효소 침투 및 고온 스팀 살균' },
-      { imageKey: 'hanam-extract', label: '4단계: 고압 습식 추출 노즐 심부 세척' },
-      { imageKey: 'hanam-water', label: '추출 결과: 소파 내부에서 회수된 탁한 오염수' },
+      { imageKey: 'hanam-extract', label: '2단계: 고압 습식 추출 노즐 심부 세척' },
+      { imageKey: 'hanam-water', label: '2단계(추출 결과): 소파 내부에서 회수된 탁한 오염수' },
+      { imageKey: 'hanam-steam', label: '3단계(마무리): 고온 스팀 최종 살균 케어' },
     ],
   },
   {
@@ -192,7 +192,7 @@ export const REGIONAL_REPORTS: RegionalReportItem[] = [
     category: 'BANFF HOME & PET CARE',
     title: '텐셀(TENCEL) 매트리스 다중 황변·소변 얼룩 정밀 복원',
     summary:
-      '매트리스 상단 전반에 겹겹이 번진 노란 테두리 오염을 HEPA 건식 집진 후 바이오 효소 거품 브러싱, 고온 스팀 및 습식 추출로 원단 손상 없이 순백색 복원.',
+      '매트리스 상단 전반에 겹겹이 번진 노란 테두리 오염을 HEPA 건식 집진 후 바이오 효소 거품 브러싱, 습식 추출 및 고온 스팀 살균으로 원단 손상 없이 순백색 복원.',
     metrics: '전·후 황변 얼룩 100% 복원 · 오염수 완벽 추출',
     blogUrl: 'https://blog.naver.com/banffcleanning/224460050951',
     leftImageKey: 'godeok-before',
@@ -202,17 +202,17 @@ export const REGIONAL_REPORTS: RegionalReportItem[] = [
     detailProblem:
       '부드러운 텐셀(TENCEL) 니트 원단 매트리스 표면에 소변 및 체액 오염이 여러 차례 겹치면서 짙은 노란색 테두리(워터마크)가 넓게 고착된 상태였습니다.',
     detailSolution:
-      '1) HEPA 건식 집진으로 섬유 속 미세먼지·각질을 제거 → 2) 얼룩 경계선 따라 바이오 효소 도포 및 고온 스팀으로 산화 색소 연화 → 3) 전용 거품 브러싱 후 고압 습식 추출 노즐로 심부 오염수를 반복 회수했습니다.',
+      '1) HEPA 건식 집진으로 섬유 속 미세먼지·각질을 제거 → 2) 얼룩 경계선 따라 바이오 효소 도포 및 전용 거품 브러싱으로 색소 연화 → 3) 고압 습식 추출 노즐로 심부 오염수를 반복 회수한 뒤 고온 스팀으로 최종 살균 마감했습니다.',
     detailResult:
       '섬세한 텐셀 원단의 보풀이나 수축 없이 짙었던 황변 테두리가 흔적 없이 사라졌으며, 살균 건조 마감 후 바로 사용 가능한 상태로 복원되었습니다.',
     gallery: [
       { imageKey: 'godeok-before', label: '작업 전: 텐셀 매트리스 전체 다중 황변 얼룩' },
       { imageKey: 'godeok-after', label: '작업 후: 황변 얼룩 완벽 제거 및 살균 마감' },
       { imageKey: 'godeok-hepa', label: '1단계: HEPA 건식 집진 필터 포집 먼지·진드기' },
-      { imageKey: 'godeok-steam', label: '2단계: 바이오 효소 도포 및 고온 스팀 전처리' },
-      { imageKey: 'godeok-brush', label: '3단계: 전용 효소 거품 브러싱 얼룩 연화' },
-      { imageKey: 'godeok-extract', label: '4단계: 고압 습식 추출 노즐 심부 세척' },
-      { imageKey: 'godeok-water', label: '추출 결과: 매트리스 내부에서 회수된 오염수' },
+      { imageKey: 'godeok-brush', label: '2단계: 전용 효소 거품 브러싱 얼룩 연화' },
+      { imageKey: 'godeok-extract', label: '2단계: 고압 습식 추출 노즐 심부 세척' },
+      { imageKey: 'godeok-water', label: '2단계(추출 결과): 매트리스 내부에서 회수된 오염수' },
+      { imageKey: 'godeok-steam', label: '3단계(마무리): 고온 스팀 최종 살균 케어' },
     ],
   },
   {
@@ -245,12 +245,35 @@ export const REGIONAL_REPORTS: RegionalReportItem[] = [
     ],
   },
   {
-    id: 'seoul-magok-pet',
-    region: '서울 강서구 (마곡동)',
-    category: 'BANFF PET CLEANING',
-    title: '노령견 배변 실수 라지킹 매트리스 & 대형 러그 패키지',
+    id: 'gimpo-unyang-mattress',
+    region: '경기 김포시 (운양동)',
+    category: 'BANFF HOME CARE (B2C)',
+    title: '가정용 퀼팅 매트리스 다중 얼룩 제거 & 고온 스팀 습식 케어',
     summary:
-      '매트리스와 거실 러그에 배어 있던 체취·소변 냄새를 바이오 효소 공법으로 동시 케어 후 피톤치드 항균 코팅.',
-    metrics: '120분 소요 · 패키지 10% 할인',
+      '화이트·그레이 퀼팅 매트리스 모서리에 고착된 갈색 오염 얼룩과 내부 미세먼지를 파워 브러시 HEPA 건식 집진, 고압 습식 추출 후 마지막 초고온 스팀 멸균으로 완벽 복원.',
+    metrics: '건·습식 정밀 추출 · 최종 고온 스팀 멸균 마감',
+    blogUrl: 'https://blog.naver.com/banffcleanning/224497047772',
+    leftImageKey: 'unyang-before',
+    leftBadge: '작업 전 오염 얼룩',
+    rightImageKey: 'unyang-after',
+    rightBadge: '얼룩 제거·복원 완료',
+    detailProblem:
+      '화이트 퀼팅 매트리스 모서리 봉제선 부위에 갈색 액체 오염 얼룩이 깊게 스며들어 테두리가 고착되었고, 여러 매트리스 내부에 각질·미세먼지가 축적된 상태였습니다.',
+    detailSolution:
+      '1) 파워 브러시 HEPA 건식 장비로 매트리스 전 면적의 진드기·미세먼지·머리카락을 1차 집진 → 2) 바이오 효소 전처리 후 투명 습식 추출 노즐로 맑은 물이 나올 때까지 고착 얼룩과 심부 오염수를 반복 회수 → 3) 건·습식 세척을 모두 마친 마지막 단계에서 패드형 스팀과 초고온 스팀 집중 분사로 원단 표면과 심부를 최종 멸균 마감했습니다.',
+    detailResult:
+      '모서리에 깊게 배어 있던 갈색 얼룩이 흔적 없이 순백색으로 복원되었으며, 심부 오염수 추출 후 마지막 고온 스팀 멸균까지 완료되어 위생적인 수면 환경을 되찾았습니다.',
+    gallery: [
+      { imageKey: 'unyang-before', label: '작업 전: 화이트 퀼팅 매트리스 모서리 오염 얼룩' },
+      { imageKey: 'unyang-after', label: '작업 후: 오염 얼룩 흔적 없이 순백색 복원 완료' },
+      { imageKey: 'unyang-vacuum', label: '1단계(건식 집진): 파워 브러시 HEPA 건식 딥클리닝' },
+      { imageKey: 'unyang-hepa', label: '1단계(집진 결과): HEPA 필터에 포집된 미세먼지·머리카락' },
+      { imageKey: 'unyang-extract1', label: '2단계(습식 추출 1): 그레이 퀼팅 매트리스 고압 습식 세척' },
+      { imageKey: 'unyang-extract2', label: '2단계(습식 추출 2): 화이트 퀼팅 매트리스 정밀 얼룩 추출' },
+      { imageKey: 'unyang-extract3', label: '2단계(습식 추출 3): 패턴 매트리스 전 면적 심부 추출' },
+      { imageKey: 'unyang-water', label: '2단계(오염수 회수): 투명 탱크로 회수된 매트리스 내부 오염수' },
+      { imageKey: 'unyang-steam1', label: '3단계(마무리 살균): 건·습식 완료 후 패드형 스팀 원단 표면 살균' },
+      { imageKey: 'unyang-steam2', label: '3단계(마무리 멸균): 초고온 스팀 분사로 매트리스 심부 최종 멸균' },
+    ],
   },
 ];

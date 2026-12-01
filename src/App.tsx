@@ -55,6 +55,18 @@ import essaSeatImg from './assets/reports/essa-5-seat.jpg';
 import essaArmrestImg from './assets/reports/essa-6-armrest.jpg';
 import essaExtractImg from './assets/reports/essa-7-extract.jpg';
 
+// 4. 경기 김포시 운양동 현장 사진 에셋
+import unyangBeforeImg from './assets/reports/unyang-1-before.jpg';
+import unyangAfterImg from './assets/reports/unyang-2-after.jpg';
+import unyangVacuumImg from './assets/reports/unyang-3-vacuum.jpg';
+import unyangHepaImg from './assets/reports/unyang-4-hepa.jpg';
+import unyangSteam1Img from './assets/reports/unyang-5-steam1.jpg';
+import unyangSteam2Img from './assets/reports/unyang-6-steam2.jpg';
+import unyangExtract1Img from './assets/reports/unyang-7-extract1.jpg';
+import unyangExtract2Img from './assets/reports/unyang-8-extract2.jpg';
+import unyangExtract3Img from './assets/reports/unyang-9-extract3.jpg';
+import unyangWaterImg from './assets/reports/unyang-10-water.jpg';
+
 const REPORT_IMAGES: Record<string, string> = {
   'hanam-before1': hanamBefore1Img,
   'hanam-before2': hanamBefore2Img,
@@ -76,6 +88,16 @@ const REPORT_IMAGES: Record<string, string> = {
   'essa-seat': essaSeatImg,
   'essa-armrest': essaArmrestImg,
   'essa-extract': essaExtractImg,
+  'unyang-before': unyangBeforeImg,
+  'unyang-after': unyangAfterImg,
+  'unyang-vacuum': unyangVacuumImg,
+  'unyang-hepa': unyangHepaImg,
+  'unyang-steam1': unyangSteam1Img,
+  'unyang-steam2': unyangSteam2Img,
+  'unyang-extract1': unyangExtract1Img,
+  'unyang-extract2': unyangExtract2Img,
+  'unyang-extract3': unyangExtract3Img,
+  'unyang-water': unyangWaterImg,
 };
 
 export function App() {
@@ -769,7 +791,7 @@ export function App() {
                       name="message"
                       aria-label="상세 오염 내용 및 요청사항"
                       rows={3}
-                      placeholder="예: 에싸 4인 카우치 소파 생활 얼룩 케어, 주차 가능합니다."
+                      placeholder="예: 퀸 매트리스 오염 얼룩 케어, 주차 가능합니다."
                       className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-banff-sky"
                     />
                   </div>
