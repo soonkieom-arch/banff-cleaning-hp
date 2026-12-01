@@ -46,6 +46,15 @@ import godeokBrushImg from './assets/reports/godeok-5-brush.jpg';
 import godeokExtractImg from './assets/reports/godeok-6-extract.jpg';
 import godeokWaterImg from './assets/reports/godeok-7-water.jpg';
 
+// 3. 에싸(ESSA) 소파 현장 사진 에셋
+import essaOverviewImg from './assets/reports/essa-1-overview.jpg';
+import essaFrameImg from './assets/reports/essa-2-frame.jpg';
+import essaHepaImg from './assets/reports/essa-3-hepa.jpg';
+import essaPretreatImg from './assets/reports/essa-4-pretreat.jpg';
+import essaSeatImg from './assets/reports/essa-5-seat.jpg';
+import essaArmrestImg from './assets/reports/essa-6-armrest.jpg';
+import essaExtractImg from './assets/reports/essa-7-extract.jpg';
+
 const REPORT_IMAGES: Record<string, string> = {
   'hanam-before1': hanamBefore1Img,
   'hanam-before2': hanamBefore2Img,
@@ -60,6 +69,13 @@ const REPORT_IMAGES: Record<string, string> = {
   'godeok-brush': godeokBrushImg,
   'godeok-extract': godeokExtractImg,
   'godeok-water': godeokWaterImg,
+  'essa-overview': essaOverviewImg,
+  'essa-frame': essaFrameImg,
+  'essa-hepa': essaHepaImg,
+  'essa-pretreat': essaPretreatImg,
+  'essa-seat': essaSeatImg,
+  'essa-armrest': essaArmrestImg,
+  'essa-extract': essaExtractImg,
 };
 
 export function App() {
@@ -753,7 +769,7 @@ export function App() {
                       name="message"
                       aria-label="상세 오염 내용 및 요청사항"
                       rows={3}
-                      placeholder="예: 퀸 매트리스 강아지 소변 얼룩 2곳, 주차 가능합니다."
+                      placeholder="예: 에싸 4인 카우치 소파 생활 얼룩 케어, 주차 가능합니다."
                       className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-banff-sky"
                     />
                   </div>

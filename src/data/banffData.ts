@@ -216,13 +216,33 @@ export const REGIONAL_REPORTS: RegionalReportItem[] = [
     ],
   },
   {
-    id: 'ilsan-cafe-b2b',
-    region: '고양 일산동구 (정발산·백석동)',
-    category: 'BANFF CLEANING (B2B)',
-    title: '로스터리 카페 패브릭 의자 24석 & 붙박이 소파 케어',
+    id: 'essa-premium-sofa',
+    region: '에싸(ESSA) 프리미엄 소파',
+    category: 'BANFF HOME CARE (B2C)',
+    title: '에싸(ESSA) 기능성 패브릭 카우치 소파 분해·습식 정밀 케어',
     summary:
-      '밤 10시 영업 종료 후 방문해 커피 얼룩 좌석 24석 일괄 습식 클리닝. 다음 날 오전 9시 오픈 전 완전 건조 완료.',
-    metrics: '야간 작업 · 세금계산서 발행',
+      '일반 물세척 시 얼룩 번짐이나 결 손상이 우려되는 고밀도 초극세사 에싸 소파를 쿠션 전량 분리 후 내부 프레임 HEPA 집진부터 원단 결 맞춤 습식 추출까지 완벽 케어.',
+    metrics: '고밀도 원단 결 보존 · 내부 먼지·오염수 동시 제거',
+    blogUrl: 'https://blog.naver.com/banffcleanning/224458428757',
+    leftImageKey: 'essa-overview',
+    leftBadge: '에싸(ESSA) 소파 현장 케어',
+    rightImageKey: 'essa-extract',
+    rightBadge: '심부 오염수 고압 습식 추출',
+    detailProblem:
+      '고밀도 초극세사 기능성 원단 특성상 가정 내 물티슈·일반 세제 사용 시 얼룩이 넓게 번지고, 쿠션 하부 프레임 틈새에 미세먼지와 머리카락이 다량 축적되어 있었습니다.',
+    detailSolution:
+      '1) 등쿠션·좌방석 분리 후 소파 하부 ESSA 프레임까지 HEPA 건식 집진 → 2) 원단 전용 중성 바이오 효소 도포 및 틈새 보호 전처리 → 3) 투명 습식 추출 노즐로 섬유 결 방향을 따라 압력을 조절해 심부 거품과 오염수를 반복 회수했습니다.',
+    detailResult:
+      '에싸 특유의 부드러운 터치감과 발수·방오 기능을 손상시키지 않으면서 내부 먼지와 섬유 속 피지·생활 오염수를 깨끗이 추출해 본연의 밝은 아이보리 톤을 되찾았습니다.',
+    gallery: [
+      { imageKey: 'essa-overview', label: '현장 전경: 에싸(ESSA) 카우치형 소파 전체 케어' },
+      { imageKey: 'essa-frame', label: '1단계(하부): 쿠션 분리 후 소파 내부 프레임 건식 집진' },
+      { imageKey: 'essa-hepa', label: '1단계(집진 결과): HEPA 필터에 포집된 내부 먼지·이물질' },
+      { imageKey: 'essa-pretreat', label: '2단계: 기능성 원단 전용 약제 도포 및 봉제선 보호' },
+      { imageKey: 'essa-seat', label: '3단계(좌방석): 초극세사 원단 결 맞춤 습식 추출' },
+      { imageKey: 'essa-armrest', label: '3단계(측면): 팔걸이·모서리 라인 정밀 습식 세척' },
+      { imageKey: 'essa-extract', label: '4단계(추출 결과): 투명 노즐로 회수되는 심부 오염수' },
+    ],
   },
   {
     id: 'seoul-magok-pet',
