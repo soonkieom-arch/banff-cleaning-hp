@@ -8,7 +8,7 @@ export const SITE_CONFIG = {
   phoneSubHref: 'tel:01056613148',
   kakaoChannelUrl: 'https://pf.kakao.com/_KdxgrX',
   web3FormsAccessKey: '2c2b873c-2c26-42b4-9861-3adc7b75bff9',
-  serviceAreas: ['서울특별시', '인천광역시', '고양시', '김포시'],
+  serviceAreas: ['서울 · 인천 · 경기 전 지역 출장'],
 };
 
 export interface PriceItem {
@@ -128,9 +128,9 @@ export const FAQ_ITEMS = [
       '가능합니다. 영업에 지장 없도록 마감 후 야간이나 오픈 전 방문 일정을 맞춰드리며, 전자세금계산서와 견적서 발급을 지원합니다.',
   },
   {
-    question: '출장 가능 지역과 추가 출장비 기준은 어떻게 되나요?',
+    question: '출장 가능 지역과 출장비 기준은 어떻게 되나요?',
     answer:
-      '김포 전지역, 인천(검단·청라·송도·계양·부평), 일산(동구·서구), 서울 강서·양천·마포·영등포 권역은 출장비 없이 정찰제로 방문합니다.',
+      '서울 · 인천 · 경기 전 지역 출장 방문이 가능합니다. 표준 정찰제로 투명하게 운영되며, 지역 및 품목에 따른 상세 견적은 사진 전송 시 즉시 안내해 드립니다.',
   },
 ];
 

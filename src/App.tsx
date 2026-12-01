@@ -111,7 +111,7 @@ export function App() {
               <div className="lg:col-span-7 space-y-5">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-banff-navy text-white text-xs sm:text-sm font-bold shadow-xs">
                   <MapPin className="w-4 h-4 text-banff-mint" />
-                  <span>김포 · 인천 · 일산 · 서울 전지역 출장 전문</span>
+                  <span>서울 · 인천 · 경기 전 지역 출장</span>
                 </div>
 
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-banff-navy leading-[1.2]">
@@ -206,10 +206,10 @@ export function App() {
 
                   <div className="mt-4 p-3.5 rounded-2xl bg-banff-navy text-white text-center">
                     <p className="text-xs font-medium text-banff-mint">
-                      출장비 0원 기본 권역 안내
+                      수도권 방문 케어 권역 안내
                     </p>
                     <p className="text-sm sm:text-base font-bold mt-0.5">
-                      김포 · 인천 · 일산 · 서울 강서/양천/마포/영등포
+                      서울 · 인천 · 경기 전 지역 출장
                     </p>
                   </div>
                 </div>
@@ -678,7 +678,7 @@ export function App() {
                         autoComplete="address-level2"
                         aria-label="방문 희망 지역 시 구 동"
                         required
-                        placeholder="예: 김포시 운양동 / 인천 청라 / 일산 백석동"
+                        placeholder="예: 서울 강동구 / 인천 송도 / 경기 김포·일산"
                         className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-banff-sky"
                       />
                     </div>
