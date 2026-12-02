@@ -413,7 +413,7 @@ export function App() {
                 STANDARD PRICING
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-banff-navy mt-1.5">
-                투명 정찰제 표준 가격표
+                표준 가격표
               </h2>
             </div>
 
