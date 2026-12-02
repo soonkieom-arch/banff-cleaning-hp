@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Phone,
   MessageCircle,
@@ -104,6 +104,28 @@ export function App() {
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [selectedReport, setSelectedReport] = useState<RegionalReportItem | null>(null);
 
+  useEffect(() => {
+    if (window.location.hash) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+
+    const handleAnchorClick = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement).closest('a');
+      const href = target?.getAttribute('href');
+      if (href && href.startsWith('#') && href.length > 1) {
+        const el = document.querySelector(href);
+        if (el) {
+          e.preventDefault();
+          el.scrollIntoView({ behavior: 'smooth' });
+          window.history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      }
+    };
+
+    document.addEventListener('click', handleAnchorClick);
+    return () => document.removeEventListener('click', handleAnchorClick);
+  }, []);
+
   const handleQuoteSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setFormStatus('submitting');
@@ -159,8 +181,8 @@ export function App() {
                 </h1>
 
                 <p className="text-base sm:text-lg text-slate-700 leading-relaxed max-w-xl">
-                  <strong>강아지·고양이 소변 악취 분해</strong>부터 가정 침대·소파, 카페·숙박 B2B 케어까지.{' '}
-                  <strong>UV 진단 + 미국 전문 바이오 효소 + 고온 스팀 습식 추출</strong>로 오염수를 즉시 회수합니다.
+                  <strong>가정 침대·소파, 카페·숙박 B2B 케어</strong>부터 강아지·고양이 소변 악취 분해까지.{' '}
+                  <strong>미국 전문 바이오 효소 + 고온 스팀 습식 추출</strong>로 오염수를 즉시 회수합니다.
                 </p>
 
                 {/* 핵심 전환 버튼 그룹 */}
@@ -187,7 +209,7 @@ export function App() {
                       className="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-xl bg-white border-2 border-banff-navy text-banff-navy font-bold text-sm sm:text-base shadow-sm hover:bg-banff-ice transition-all"
                     >
                       <Phone className="w-4 h-4 text-banff-sky shrink-0" />
-                      <span>2번(통화중) {SITE_CONFIG.phoneSubDisplay}</span>
+                      <span>2번 {SITE_CONFIG.phoneSubDisplay}</span>
                     </a>
                   </div>
                 </div>
@@ -200,7 +222,7 @@ export function App() {
                   </div>
                   <div className="flex items-center gap-1.5">
                     <Clock className="w-5 h-5 text-banff-sky shrink-0" />
-                    <span>수분 90% 회수 당일 건조</span>
+                    <span>수분 90% 탈수 당일 건조</span>
                   </div>
                   <div className="flex items-center gap-1.5">
                     <CheckCircle2 className="w-5 h-5 text-banff-sky shrink-0" />
@@ -291,7 +313,7 @@ export function App() {
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle2 className="w-4 h-4 text-banff-sky shrink-0" />
-                      <span>기능성 원단 발수력 보존 세척</span>
+                      <span>기능성 원단 발수 보존 세척</span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle2 className="w-4 h-4 text-banff-sky shrink-0" />
@@ -321,13 +343,9 @@ export function App() {
                     반려동물 소변 바이오 집중 케어
                   </h3>
                   <p className="text-sm text-slate-600 mt-2">
-                    강아지·고양이 소변 속 요산 결정을 UV로 탐지해 전용 바이오 효소로 분해
+                    강아지·고양이 소변 속 요산 결정을 전용 바이오 효소로 분해
                   </p>
                   <ul className="mt-4 space-y-1.5 text-sm font-medium text-banff-navy">
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-banff-coral shrink-0" />
-                      <span>365nm UV 숨은 소변 자국 정밀 진단</span>
-                    </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle2 className="w-4 h-4 text-banff-coral shrink-0" />
                       <span>미국 전문 바이오 효소 악취 원인 분해</span>
@@ -954,7 +972,7 @@ export function App() {
 
           <div className="md:text-right space-y-1 text-slate-400">
             <p className="text-white font-bold">
-              대표 상담: {SITE_CONFIG.phoneDisplay} / 통화 중 직통: {SITE_CONFIG.phoneSubDisplay}
+              대표 상담: {SITE_CONFIG.phoneDisplay} / {SITE_CONFIG.phoneSubDisplay}
             </p>
             <p>상담 시간: 평일·주말 08:00 ~ 22:00 (B2B 야간 작업 사전 예약 가능)</p>
           </div>
