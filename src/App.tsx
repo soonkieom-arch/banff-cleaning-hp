@@ -352,7 +352,7 @@ export function App() {
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle2 className="w-4 h-4 text-banff-coral shrink-0" />
-                      <span>펫 러그·방석·캣타워 동시 케어</span>
+                      <span>펫 러그·방석 동시 케어</span>
                     </li>
                   </ul>
                 </div>
@@ -388,7 +388,7 @@ export function App() {
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle2 className="w-4 h-4 text-banff-sky shrink-0" />
-                      <span>전자세금계산서·위생 인증서 발급</span>
+                      <span>전자세금계산서 발행</span>
                     </li>
                   </ul>
                 </div>
