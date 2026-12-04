@@ -105,7 +105,11 @@ export function App() {
   const [selectedReport, setSelectedReport] = useState<RegionalReportItem | null>(null);
 
   useEffect(() => {
-    if (window.location.hash) {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('quote') === 'ok') {
+      setFormStatus('success');
+      window.history.replaceState(null, '', window.location.pathname);
+    } else if (window.location.hash) {
       window.history.replaceState(null, '', window.location.pathname + window.location.search);
     }
 
@@ -132,13 +136,18 @@ export function App() {
 
     const form = e.currentTarget;
     const formData = new FormData(form);
-    formData.append('access_key', SITE_CONFIG.web3FormsAccessKey);
-    formData.append('subject', '[밴프클리닝] 홈페이지 신규 무료 견적 문의');
+    if (!formData.get('access_key')) {
+      formData.append('access_key', SITE_CONFIG.web3FormsAccessKey);
+    }
+    if (!formData.get('subject')) {
+      formData.append('subject', '[밴프클리닝] 홈페이지 신규 무료 견적 문의');
+    }
 
     try {
       const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         body: formData,
+        headers: { Accept: 'application/json' },
       });
       const data = await response.json();
       if (data.success) {
@@ -352,7 +361,7 @@ export function App() {
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle2 className="w-4 h-4 text-banff-coral shrink-0" />
-                      <span>펫 러그·방석 동시 케어</span>
+                      <span>펫 러그·방석·캣타워 동시 케어</span>
                     </li>
                   </ul>
                 </div>
@@ -388,7 +397,7 @@ export function App() {
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle2 className="w-4 h-4 text-banff-sky shrink-0" />
-                      <span>전자세금계산서 발행</span>
+                      <span>전자세금계산서·위생 인증서 발급</span>
                     </li>
                   </ul>
                 </div>
@@ -413,7 +422,7 @@ export function App() {
                 STANDARD PRICING
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-banff-navy mt-1.5">
-                표준 가격표
+                투명 정찰제 표준 가격표
               </h2>
             </div>
 
@@ -669,12 +678,18 @@ export function App() {
 
             <div className="bg-white text-banff-navy rounded-3xl p-6 sm:p-8 shadow-2xl">
               {formStatus === 'success' ? (
-                <div role="status" aria-live="polite" className="text-center py-8 space-y-4">
+                <div
+                  id="quote-success"
+                  data-quote-status="success"
+                  role="status"
+                  aria-live="polite"
+                  className="text-center py-8 space-y-4"
+                >
                   <div className="w-14 h-14 rounded-full bg-banff-mint/50 text-banff-navy flex items-center justify-center mx-auto">
                     <CheckCircle2 className="w-8 h-8 text-banff-sky" />
                   </div>
                   <h3 className="text-xl font-extrabold text-banff-navy">
-                    견적 문의가 정상 접수되었습니다!
+                    견적 접수가 완료되었습니다!
                   </h3>
                   <p className="text-sm text-slate-600 max-w-md mx-auto">
                     확인 후 30분 이내 연락드리겠습니다. 급하신 경우 {SITE_CONFIG.phoneDisplay}로 문의해 주세요.
@@ -688,7 +703,18 @@ export function App() {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleQuoteSubmit} aria-label="밴프클리닝 견적 신청 양식" className="space-y-4">
+                <form
+                  method="post"
+                  action="https://api.web3forms.com/submit"
+                  acceptCharset="UTF-8"
+                  onSubmit={handleQuoteSubmit}
+                  aria-label="밴프클리닝 견적 신청 양식"
+                  className="space-y-4"
+                >
+                  <input type="hidden" name="access_key" value={SITE_CONFIG.web3FormsAccessKey} />
+                  <input type="hidden" name="subject" value="[밴프클리닝] 홈페이지 신규 무료 견적 문의" />
+                  <input type="hidden" name="redirect" value="https://banffcleaning.co.kr/?quote=ok#quote" />
+
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
                       <label htmlFor="quote-name" className="block text-xs font-extrabold text-banff-navy mb-1">
@@ -815,8 +841,13 @@ export function App() {
                   </div>
 
                   {formStatus === 'error' && (
-                    <p role="alert" className="text-xs font-bold text-red-600">
-                      전송 중 오류가 발생했습니다. 카카오톡 채널이나 전화로 문의해 주세요.
+                    <p
+                      id="quote-error"
+                      data-quote-status="error"
+                      role="alert"
+                      className="text-xs font-bold text-red-600"
+                    >
+                      전송 중 오류가 발생했습니다. 카카오톡 채널이나 전화({SITE_CONFIG.phoneDisplay})로 문의해 주세요.
                     </p>
                   )}
 
