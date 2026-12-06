@@ -191,7 +191,7 @@ export function App() {
 
                 <p className="text-base sm:text-lg text-slate-700 leading-relaxed max-w-xl">
                   <strong>가정 침대·소파, 카페·숙박 B2B 케어</strong>부터 강아지·고양이 소변 악취 분해까지.{' '}
-                  <strong>미국 전문 바이오 효소 + 고온 스팀 습식 추출</strong>로 오염수를 즉시 회수합니다.
+                  <strong>펫 전문 효소 + 고온 스팀 습식 추출</strong>로 오염수를 즉시 회수합니다.
                 </p>
 
                 {/* 핵심 전환 버튼 그룹 */}
@@ -357,11 +357,11 @@ export function App() {
                   <ul className="mt-4 space-y-1.5 text-sm font-medium text-banff-navy">
                     <li className="flex items-center gap-2">
                       <CheckCircle2 className="w-4 h-4 text-banff-coral shrink-0" />
-                      <span>미국 전문 바이오 효소 악취 원인 분해</span>
+                      <span>펫 전문 효소 악취 원인 분해</span>
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle2 className="w-4 h-4 text-banff-coral shrink-0" />
-                      <span>펫 러그·방석·캣타워 동시 케어</span>
+                      <span>펫 러그·방석 동시 케어</span>
                     </li>
                   </ul>
                 </div>
@@ -397,7 +397,7 @@ export function App() {
                     </li>
                     <li className="flex items-center gap-2">
                       <CheckCircle2 className="w-4 h-4 text-banff-sky shrink-0" />
-                      <span>전자세금계산서·위생 인증서 발급</span>
+                      <span>전자세금계산서 발행</span>
                     </li>
                   </ul>
                 </div>
@@ -742,7 +742,7 @@ export function App() {
                         autoComplete="tel"
                         aria-label="연락처 휴대폰 번호"
                         required
-                        placeholder="예: 010-1234-5678"
+                        placeholder="예: 010-0000-0000"
                         className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-banff-sky"
                       />
                     </div>
