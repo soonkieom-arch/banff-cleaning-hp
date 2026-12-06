@@ -46,7 +46,7 @@ export const PRICING_TABLE_DATA: PriceItem[] = [
     serviceName: '강아지·고양이 소변 바이오 케어',
     spec: '매트리스·소파·러그',
     standardPrice: '80,000 ~ 180,000원',
-    note: '미국 효소 요산 분해',
+    note: '펫 전문 효소 요산 분해',
   },
   {
     category: '반려동물 바이오 케어',
@@ -164,7 +164,7 @@ export const REGIONAL_REPORTS: RegionalReportItem[] = [
     category: 'BANFF PET CLEANING',
     title: '그레이 패브릭 소파 강아지 소변 얼룩·악취 바이오 케어',
     summary:
-      '좌방석과 등받이 틈새에 스며든 반려견 소변 자국을 HEPA 건식 집진 후 미국 바이오 효소 분해, 고압 습식 추출 및 고온 스팀 살균으로 오염수까지 완벽 회수.',
+      '좌방석과 등받이 틈새에 스며든 반려견 소변 자국을 HEPA 건식 집진 후 펫 전문 효소 분해, 고압 습식 추출 및 고온 스팀 살균으로 오염수까지 완벽 회수.',
     metrics: '고압 습식 추출 · 암모니아 악취 제로',
     blogUrl: 'https://blog.naver.com/banffcleanning/224442333292',
     leftImageKey: 'hanam-before1',
