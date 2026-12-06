@@ -1,0 +1,12 @@
+{
+    "functions": {
+      "api/blog-meta.ts": {
+        "includeFiles": "dist/index.html"
+      }
+    },
+    "rewrites": [
+      { "source": "/sitemap.xml", "destination": "/api/sitemap" },
+      { "source": "/blog/:slug", "destination": "/api/blog-meta?slug=:slug" },
+      { "source": "/(.*)", "destination": "/index.html" }
+    ]
+  }
