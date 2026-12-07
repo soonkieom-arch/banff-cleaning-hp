@@ -1,19 +1,28 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Phone, MessageCircle, FileText, X } from 'lucide-react';
 import { SITE_CONFIG } from '../data/banffData';
 
-export const MobileFloatingBar: React.FC = () => {
+export function MobileFloatingBar() {
   const [showPhoneSelector, setShowPhoneSelector] = useState(false);
+  const location = useLocation();
+  const isHome = location.pathname === '/';
 
   return (
     <>
       {/* 모바일 전화번호 선택 팝업 */}
       {showPhoneSelector && (
-        <div className="md:hidden fixed inset-0 z-50 bg-black/50 flex items-end justify-center p-4">
-          <div className="bg-white w-full max-w-md rounded-2xl p-5 shadow-2xl space-y-3 animate-fade-in">
+        <div
+          onClick={() => setShowPhoneSelector(false)}
+          className="md:hidden fixed inset-0 z-50 bg-black/50 flex items-end justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white w-full max-w-md rounded-2xl p-5 shadow-2xl space-y-3 animate-fade-in"
+          >
             <div className="flex items-center justify-between pb-2 border-b border-slate-100">
               <span className="text-sm font-extrabold text-banff-navy">
-                상담 전화 연결 (통화 중일 시 2번 직통 연결)
+                상담 전화 연결 (1번·2번 직통 선택)
               </span>
               <button
                 type="button"
@@ -41,7 +50,7 @@ export const MobileFloatingBar: React.FC = () => {
               className="flex items-center justify-between w-full p-4 rounded-xl bg-banff-ice border border-banff-sky/30 text-banff-navy font-bold"
             >
               <div>
-                <span className="text-xs text-banff-sky block">2번 직통 (현장 작업·통화 중 연결)</span>
+                <span className="text-xs text-banff-sky block">2번 직통 (현장 작업 직통 연결)</span>
                 <span className="text-base font-extrabold">{SITE_CONFIG.phoneSubDisplay}</span>
               </div>
               <Phone className="w-5 h-5 text-banff-sky" />
@@ -72,17 +81,27 @@ export const MobileFloatingBar: React.FC = () => {
             <span className="text-xs font-extrabold">카톡 사진견적</span>
           </a>
 
-          <a
-            href="#quote"
-            className="flex flex-col items-center justify-center gap-1 bg-banff-coral text-white active:opacity-90"
-          >
-            <FileText className="w-5 h-5" />
-            <span className="text-xs font-bold">간편 견적폼</span>
-          </a>
+          {isHome ? (
+            <a
+              href="#quote"
+              className="flex flex-col items-center justify-center gap-1 bg-banff-coral text-white active:opacity-90"
+            >
+              <FileText className="w-5 h-5" />
+              <span className="text-xs font-bold">간편 견적폼</span>
+            </a>
+          ) : (
+            <Link
+              to="/#quote"
+              className="flex flex-col items-center justify-center gap-1 bg-banff-coral text-white active:opacity-90"
+            >
+              <FileText className="w-5 h-5" />
+              <span className="text-xs font-bold">간편 견적폼</span>
+            </Link>
+          )}
         </div>
       </div>
     </>
   );
-};
+}
 
 export default MobileFloatingBar;
