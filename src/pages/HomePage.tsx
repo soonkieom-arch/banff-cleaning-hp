@@ -1,14 +1,6 @@
-import { useSeoMeta } from '../hooks/useSeoMeta';
-// HomePage() 내부 최상단:
-useSeoMeta({
-  title: '밴프클리닝 (BANFF CLEANING) | 매트리스·소파·반려동물 소변 바이오 케어 전문',
-  description:
-    '서울·인천·경기 전지역 출장 매트리스, 패브릭/가죽 소파, 카페·숙박 B2B 정기 케어 및 반려동물(강아지·고양이) 소변 얼룩·암모니아 악취 4단계 바이오 효소 분해 습식 클리닝 전문 밴프클리닝.',
-  path: '/',
-});
-
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { useSeoMeta } from '../hooks/useSeoMeta';
 import {
   Phone,
   MessageCircle,
@@ -114,6 +106,13 @@ const REPORT_IMAGES: Record<string, string> = {
 };
 
 export function HomePage() {
+  useSeoMeta({
+    title: '밴프클리닝 (BANFF CLEANING) | 매트리스·소파·반려동물 소변 바이오 케어 전문',
+    description:
+      '서울·인천·경기 전지역 출장 매트리스, 패브릭/가죽 소파, 카페·숙박 B2B 정기 케어 및 반려동물(강아지·고양이) 소변 얼룩·암모니아 악취 4단계 바이오 효소 분해 습식 클리닝 전문 밴프클리닝.',
+    path: '/',
+  });
+
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [selectedReport, setSelectedReport] = useState<RegionalReportItem | null>(null);
 
@@ -375,7 +374,7 @@ export function HomePage() {
               {/* 카드 2: 반려동물 바이오 케어 */}
               <article className="rounded-2xl border-2 border-banff-sky bg-white p-6 shadow-lg flex flex-col justify-between relative">
                 <div className="absolute -top-3 right-5 px-3 py-0.5 rounded-full bg-banff-coral text-white text-xs font-extrabold">
-                재이용·추천 다수
+                  재이용·추천 다수
                 </div>
                 <div>
                   <div className="w-11 h-11 rounded-xl bg-banff-sky text-white flex items-center justify-center mb-4">
@@ -1095,8 +1094,8 @@ export function HomePage() {
         </div>
       )}
 
-            {/* 푸터 */}
-            <footer className="bg-slate-900 text-slate-300 py-10 text-xs sm:text-sm">
+      {/* 푸터 */}
+      <footer className="bg-slate-900 text-slate-300 py-10 text-xs sm:text-sm">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-6 items-start">
           <div className="space-y-1.5">
             <p className="text-base font-extrabold text-white">
