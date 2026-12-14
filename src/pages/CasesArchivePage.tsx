@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { MapPin, Sparkles, ExternalLink, ChevronRight, ArrowLeft } from 'lucide-react';
 import { Header } from '../components/Header';
 import { MobileFloatingBar } from '../components/MobileFloatingBar';
+import { useSeoMeta } from '../hooks/useSeoMeta';
 import { REGIONAL_REPORTS, type RegionalReportItem } from '../data/banffData';
 
 // HomePage와 동일한 현장 에셋 매핑
@@ -30,9 +31,15 @@ export function CasesArchivePage() {
   const [selectedRegion, setSelectedRegion] = useState<string>('전체');
   const navigate = useNavigate();
 
+  useSeoMeta({
+    title: '지역별·증상별 실제 방문 케어 사례 | 밴프클리닝',
+    description:
+      '서울 강동·하남, 경기 김포·일산 현장에서 직접 수행한 매트리스·패브릭 소파·반려동물 소변 오염 케어의 전·후 비교 및 오염수 추출 리포트입니다.',
+    path: '/cases',
+  });
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-    document.title = '지역별 실제 케어 사례 리포트 | 밴프클리닝';
   }, []);
 
   const regions = ['전체', ...Array.from(new Set(REGIONAL_REPORTS.map((r) => r.region)))];

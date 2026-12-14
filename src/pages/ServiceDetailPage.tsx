@@ -11,6 +11,7 @@ import {
 import { Header } from '../components/Header';
 import { MobileFloatingBar } from '../components/MobileFloatingBar';
 import { BanffQuoteCalculator } from '../components/BanffQuoteCalculator';
+import { useSeoMeta } from '../hooks/useSeoMeta';
 import { SERVICE_PAGES, type ServicePageData } from '../data/servicePagesData';
 import { SITE_CONFIG } from '../data/banffData';
 
@@ -23,11 +24,18 @@ export function ServiceDetailPage() {
       ? SERVICE_PAGES[slug as ServicePageData['slug']]
       : undefined;
 
+  useSeoMeta({
+    title: service
+      ? `${service.title} | 밴프클리닝 (BANFF CLEANING)`
+      : '전문 클리닝 서비스 | 밴프클리닝',
+    description: service
+      ? `${service.subtitle}. ${service.description}`
+      : '서울·인천·경기 출장 매트리스·소파·반려동물 소변 바이오 습식 클리닝.',
+    path: service ? `/services/${service.slug}` : '/services/mattress',
+  });
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-    if (service) {
-      document.title = `${service.title} | 밴프클리닝 (BANFF CLEANING)`;
-    }
   }, [service]);
 
   if (!service) {

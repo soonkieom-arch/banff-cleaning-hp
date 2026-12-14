@@ -1,3 +1,12 @@
+import { useSeoMeta } from '../hooks/useSeoMeta';
+// HomePage() 내부 최상단:
+useSeoMeta({
+  title: '밴프클리닝 (BANFF CLEANING) | 매트리스·소파·반려동물 소변 바이오 케어 전문',
+  description:
+    '서울·인천·경기 전지역 출장 매트리스, 패브릭/가죽 소파, 카페·숙박 B2B 정기 케어 및 반려동물(강아지·고양이) 소변 얼룩·암모니아 악취 4단계 바이오 효소 분해 습식 클리닝 전문 밴프클리닝.',
+  path: '/',
+});
+
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -203,8 +212,7 @@ export function HomePage() {
 
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-banff-navy leading-[1.2]">
                   <span className="text-banff-sky">매트리스·소파·반려동물</span>
-                  <br />
-                  4단계 바이오 습식 클리닝
+                  <span className="block mt-1">4단계 바이오 습식 클리닝</span>
                 </h1>
 
                 <p className="text-base sm:text-lg text-slate-700 leading-relaxed max-w-xl">
@@ -367,7 +375,7 @@ export function HomePage() {
               {/* 카드 2: 반려동물 바이오 케어 */}
               <article className="rounded-2xl border-2 border-banff-sky bg-white p-6 shadow-lg flex flex-col justify-between relative">
                 <div className="absolute -top-3 right-5 px-3 py-0.5 rounded-full bg-banff-coral text-white text-xs font-extrabold">
-                  만족도 1위
+                재이용·추천 다수
                 </div>
                 <div>
                   <div className="w-11 h-11 rounded-xl bg-banff-sky text-white flex items-center justify-center mb-4">
@@ -914,6 +922,31 @@ export function HomePage() {
                       placeholder="예: 퀸 매트리스 오염 얼룩 케어, 희망 예산 10만 원 선에서 상담 원합니다."
                       className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-banff-sky"
                     />
+                  </div>
+
+                  <div className="rounded-2xl border border-slate-200 bg-banff-ice/60 p-4 space-y-2">
+                    <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                      <input
+                        type="checkbox"
+                        name="privacy_consent"
+                        value="동의함"
+                        required
+                        className="mt-0.5 h-4 w-4 rounded border-slate-300 text-banff-sky focus:ring-banff-sky"
+                      />
+                      <span className="text-xs sm:text-sm font-extrabold text-banff-navy">
+                        [필수] 개인정보 수집 및 이용에 동의합니다.{' '}
+                        <Link
+                          to="/privacy"
+                          target="_blank"
+                          className="underline text-banff-sky font-bold ml-1"
+                        >
+                          [개인정보처리방침 보기]
+                        </Link>
+                      </span>
+                    </label>
+                    <p className="text-[11px] text-slate-600 pl-6 leading-relaxed">
+                      · 수집 항목: 성함(업체명), 연락처, 방문 지역, 희망 서비스·일정 / 이용 목적: 견적 안내 및 방문 일정 조율 / 보유 기간: 상담 완료 후 6개월
+                    </p>
                   </div>
 
                   {formStatus === 'error' && (

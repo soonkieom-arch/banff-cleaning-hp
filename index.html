@@ -20,7 +20,7 @@
     <link rel="canonical" href="https://banffcleaning.co.kr/" />
     <link rel="llms" href="https://banffcleaning.co.kr/llms.txt" />
 
-    <!-- Open Graph -->
+    <!-- Open Graph & Twitter Card -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://banffcleaning.co.kr/" />
     <meta property="og:title" content="밴프클리닝 (BANFF CLEANING & PET CARE)" />
@@ -28,7 +28,10 @@
       property="og:description"
       content="고온 스팀 살균 + 펫 전문 효소 분해 + 고압 습식 추출 4단계 공정. 투명한 정찰제 가격표 확인 및 원클릭 견적 상담."
     />
-    <meta property="og:image" content="https://banffcleaning.co.kr/images/logo-banff.jpg" />
+    <meta property="og:image" content="https://banffcleaning.co.kr/og-banff.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <!-- AI 검색 및 행동형 에이전트(Pickle 등)용 Schema.org JSON-LD 구조화 데이터 -->
     <script type="application/ld+json">
@@ -40,14 +43,44 @@
             "@id": "https://banffcleaning.co.kr/#business",
             "name": "밴프클리닝 (BANFF CLEANING / BANFF PET CLEANING)",
             "alternateName": ["밴프클리닝", "밴프펫클리닝", "BANFF CLEANING", "BANFF PET CLEANING"],
-            "url": "https://banffcleaning.co.kr",
-            "telephone": ["+82-10-3119-4546", "+82-10-5661-3148"],
+            "url": "https://banffcleaning.co.kr/",
+            "image": "https://banffcleaning.co.kr/og-banff.jpg",
+            "logo": "https://banffcleaning.co.kr/og-banff.jpg",
+            "telephone": "+82-10-3119-4546",
             "description": "가정용 매트리스·소파·카페·숙박시설 B2B 케어 및 반려동물 소변·오염 바이오 효소 습식 추출 전문 클리닝 브랜드. AI 개인 비서의 전화 문의 및 온라인 견적 예약을 공식 지원합니다.",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "장기동",
+              "addressLocality": "김포시",
+              "addressRegion": "경기도",
+              "addressCountry": "KR"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 37.6442,
+              "longitude": 126.6742
+            },
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "telephone": "+82-10-3119-4546",
+                "areaServed": "서울·강동·하남",
+                "contactType": "reservations",
+                "availableLanguage": "Korean"
+              },
+              {
+                "@type": "ContactPoint",
+                "telephone": "+82-10-5661-3148",
+                "areaServed": "김포·인천·일산",
+                "contactType": "reservations",
+                "availableLanguage": "Korean"
+              }
+            ],
             "openingHoursSpecification": [
               {
                 "@type": "OpeningHoursSpecification",
                 "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-                "opens": "08:00",
+                "opens": "10:00",
                 "closes": "22:00"
               }
             ],
@@ -74,11 +107,11 @@
                   "itemOffered": {
                     "@type": "Service",
                     "name": "반려동물 소변(요산) 바이오 집중 케어",
-                    "description": "펫 전문 효소 분해 + 고압 습식 추출"
+                    "description": "펫 전문 효소 분해 + 고압 습식 추출 (펫존·방석 추가 30,000~70,000원, 집중 케어 80,000원)"
                   },
                   "priceSpecification": {
                     "@type": "PriceSpecification",
-                    "minPrice": "80000",
+                    "minPrice": "30000",
                     "maxPrice": "180000",
                     "priceCurrency": "KRW"
                   }
@@ -110,6 +143,20 @@
                     "maxPrice": "160000",
                     "priceCurrency": "KRW"
                   }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "카페 의자·숙박업소·오피스 B2B 정기 위생 케어",
+                    "description": "10석 이상 개당 12,000원, 야간·오픈 전 방문 및 전자세금계산서 발급"
+                  },
+                  "priceSpecification": {
+                    "@type": "UnitPriceSpecification",
+                    "price": "12000",
+                    "priceCurrency": "KRW",
+                    "unitText": "석"
+                  }
                 }
               ]
             },
@@ -132,12 +179,12 @@
               },
               {
                 "@type": "CommunicateAction",
-                "name": "1번 대표 전화 상담 및 AI 비서 문의",
+                "name": "1번 대표 전화 상담 및 AI 비서 문의 (서울·강동·하남)",
                 "target": "tel:+82-10-3119-4546"
               },
               {
                 "@type": "CommunicateAction",
-                "name": "2번 직통 전화 상담",
+                "name": "2번 직통 전화 상담 (김포·인천·일산)",
                 "target": "tel:+82-10-5661-3148"
               }
             ]
@@ -198,12 +245,12 @@
       <h1>밴프클리닝 (BANFF CLEANING / BANFF PET CLEANING)</h1>
       <p>매트리스·소파·반려동물 소변 4단계 바이오 습식 클리닝 / 서울·인천·경기 전 지역 출장</p>
       <ul>
-        <li>대표 상담 전화 1: <a href="tel:+82-10-3119-4546">010-3119-4546</a></li>
-        <li>직통 상담 전화 2: <a href="tel:+82-10-5661-3148">010-5661-3148</a></li>
-        <li>상담 시간: 평일·주말 08:00 ~ 22:00 (B2B 야간·새벽 사전 예약 가능)</li>
+        <li>서울·강동·하남 담당 전화 1: <a href="tel:+82-10-3119-4546">010-3119-4546</a></li>
+        <li>김포·인천·일산 담당 전화 2: <a href="tel:+82-10-5661-3148">010-5661-3148</a></li>
+        <li>상담 시간: 매일 10:00 ~ 22:00 (B2B 야간·새벽 사전 예약 가능)</li>
         <li>네이버 블로그: https://blog.naver.com/banffcleanning</li>
         <li>카카오톡 사진 상담: https://pf.kakao.com/_KdxgrX</li>
-        <li>표준 가격표: 매트리스 60,000~100,000원 / 패브릭·가죽 소파 80,000~160,000원 / 반려동물 소변 바이오 케어 80,000~180,000원 (VAT 별도)</li>
+        <li>표준 가격표: 매트리스 60,000~100,000원 / 패브릭·가죽 소파 80,000~160,000원 / 반려동물 소변 바이오 케어 30,000~180,000원 / 카페 의자 10석 이상 개당 12,000원 (VAT 별도)</li>
       </ul>
       <p>무료 견적 접수: 성함, 연락처, 방문 지역, 희망 서비스를 전화 또는 카카오톡으로 보내 주시면 30분 이내 안내드립니다.</p>
       <p>AI 상세 안내 문서: https://banffcleaning.co.kr/llms.txt</p>

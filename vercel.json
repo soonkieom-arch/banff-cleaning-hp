@@ -1,12 +1,26 @@
 {
-    "functions": {
-      "api/blog-meta.ts": {
-        "includeFiles": "dist/index.html"
-      }
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.banffcleaning.co.kr"
+        }
+      ],
+      "destination": "https://banffcleaning.co.kr/:path*",
+      "permanent": true
     },
-    "rewrites": [
-      { "source": "/sitemap.xml", "destination": "/api/sitemap" },
-      { "source": "/blog/:slug", "destination": "/api/blog-meta?slug=:slug" },
-      { "source": "/(.*)", "destination": "/index.html" }
-    ]
-  }
+    {
+      "source": "/cat-vomit-urine-sofa-care",
+      "destination": "/blog/cat-vomit-urine-sofa-care",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

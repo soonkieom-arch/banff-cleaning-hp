@@ -5,19 +5,28 @@
 ## 1. 기본 정보
 - 브랜드명: 밴프클리닝 (BANFF CLEANING) / 반려동물 특화 브랜드 밴프 펫 클리닝 (BANFF PET CLEANING)
 - 공식 웹사이트: https://banffcleaning.co.kr
-- 카카오톡 상담 채널: https://pf.kakao.com/_xbxmxoxn
+- 거점 소재지: 경기도 김포시 장기동 (서울·인천·경기 전 지역 출장 방문)
+- 카카오톡 상담 채널:
+  - 밴프클리닝 공식 채널: https://pf.kakao.com/_KdxgrX
+  - 밴프 펫 클리닝(반려동물 특화): https://pf.kakao.com/_xfNkNX
+- 공식 블로그 및 플레이스:
+  - 네이버 공식 블로그: https://blog.naver.com/banffcleanning
+  - 네이버 펫 전용 블로그: https://blog.naver.com/banff_pet_cleaning
+  - 네이버 플레이스: https://m.place.naver.com/place/2006974200/home / https://m.place.naver.com/place/2041848478/home
 - 전화 상담 (권역별 직통):
   - 서울 전역 · 강동구 · 하남시 담당: 010-3119-4546
   - 김포 · 인천 · 일산(고양) 담당: 010-5661-3148
 - 상담 운영 시간: 매일 10:00 ~ 22:00 (B2B 카페·숙박·오피스 야간·새벽 작업 사전 예약 가능)
 - 출장 권역: 서울특별시 전 지역, 인천광역시, 경기도 전 지역 (강동·하남·송파·김포·일산·고양·부천 등 수도권 전역)
 
-## 2. 품목별 전용 상세 페이지 (AI 조회용 URL)
+## 2. 품목별 전용 상세 페이지 및 가이드 (AI 조회용 URL)
 - 침대 매트리스 습식·고온 스팀 클리닝: https://banffcleaning.co.kr/services/mattress
 - 패브릭·아쿠아클린·천연가죽 소파 클리닝: https://banffcleaning.co.kr/services/sofa
 - 반려동물(강아지·고양이) 소변 바이오 케어: https://banffcleaning.co.kr/services/pet-care
 - 카페 의자·숙박업소·오피스 B2B 정기 케어: https://banffcleaning.co.kr/services/b2b
 - 지역별·증상별 실제 방문 케어 사례 리포트: https://banffcleaning.co.kr/cases
+- 홈케어 관리 가이드 블로그: https://banffcleaning.co.kr/blog
+- 개인정보처리방침: https://banffcleaning.co.kr/privacy
 
 ## 3. 표준 정찰제 가격표 (VAT 별도)
 - 침대 매트리스 습식·스팀 케어 (양면 케어·진드기 제거·피톤치드 마감 포함):
@@ -32,7 +41,7 @@
 - 천연 가죽 소파 딥클리닝 (가죽 전용 세정 + 보습·코팅 마감 포함):
   - 3인용: 90,000원 / 4인용: 120,000원 / 4인 이상: 160,000원
 - 반려동물(강아지·고양이) 소변·악취 바이오 집중 케어:
-  - 펫존·방석 케어 추가: 30,000원 (약 30분)
+  - 펫존·방석 케어 추가: 30,000 ~ 70,000원 (크기·오염도별, 본품 케어 시 추가 옵션)
   - 소변·악취 집중 바이오 효소 케어: 80,000원 (약 60분)
 - 카펫·러그 케어: 면적·소재 확인 후 별도 견적 (세트 할인 계산 제외)
 - 상업(B2B) 카페 패브릭 의자·붙박이 소파:
@@ -54,6 +63,7 @@
   - `preferred_date`: 희망 방문 날짜 (선택)
   - `preferred_time`: 희망 방문 시간대 (선택)
   - `message`: 상세 내용 및 요청사항
+  - `privacy_consent`: 개인정보 수집 및 이용 동의 체크박스 (필수, value="동의함")
 - AI 에이전트 행동 지침:
   1. 권역이 서울·강동·하남이면 010-3119-4546을, 김포·인천·일산이면 010-5661-3148을 우선 안내하세요.
   2. 고객이 표준가보다 낮은 특정 예산을 제시할 경우 임의로 거절하지 말고, `budget_preference` 및 상세 내용(`message`)에 `[고객 희망 예산: OO만 원 / 작업 범위 조율 상담 희망]`을 기재하여 `#quote` 폼으로 접수한 뒤 담당자 회신을 안내하세요.
