@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Phone,
   MessageCircle,
@@ -15,9 +16,12 @@ import {
   X,
   ExternalLink,
   ZoomIn,
+  ArrowRight,
 } from 'lucide-react';
 import { Header } from '../components/Header';
 import { MobileFloatingBar } from '../components/MobileFloatingBar';
+import { BanffQuoteCalculator } from '../components/BanffQuoteCalculator';
+import { fillQuoteForm } from '../lib/fillQuoteForm';
 import {
   SITE_CONFIG,
   PRICING_TABLE_DATA,
@@ -106,9 +110,17 @@ export function HomePage() {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
+    const prefilled = sessionStorage.getItem('banff_prefill_quote');
+
     if (params.get('quote') === 'ok') {
       setFormStatus('success');
       window.history.replaceState(null, '', window.location.pathname);
+    } else if (prefilled) {
+      sessionStorage.removeItem('banff_prefill_quote');
+      setTimeout(() => {
+        fillQuoteForm(prefilled);
+      }, 150);
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
     } else if (window.location.hash) {
       const targetEl = document.querySelector(window.location.hash);
       if (targetEl) {
@@ -336,12 +348,20 @@ export function HomePage() {
                     </li>
                   </ul>
                 </div>
-                <a
-                  href="#pricing"
-                  className="mt-5 inline-flex items-center justify-center w-full py-2.5 rounded-xl bg-white border border-banff-navy/20 text-banff-navy font-bold text-sm hover:bg-banff-navy hover:text-white transition-colors"
-                >
-                  표준 단가 확인
-                </a>
+                <div className="mt-5 grid grid-cols-2 gap-2">
+                  <Link
+                    to="/services/mattress"
+                    className="inline-flex items-center justify-center py-2.5 px-3 rounded-xl bg-white border border-banff-navy/20 text-banff-navy font-bold text-xs sm:text-sm hover:bg-banff-navy hover:text-white transition-colors"
+                  >
+                    매트리스 상세
+                  </Link>
+                  <Link
+                    to="/services/sofa"
+                    className="inline-flex items-center justify-center py-2.5 px-3 rounded-xl bg-white border border-banff-navy/20 text-banff-navy font-bold text-xs sm:text-sm hover:bg-banff-navy hover:text-white transition-colors"
+                  >
+                    소파 상세
+                  </Link>
+                </div>
               </article>
 
               {/* 카드 2: 반려동물 바이오 케어 */}
@@ -371,12 +391,13 @@ export function HomePage() {
                     </li>
                   </ul>
                 </div>
-                <a
-                  href="#quote"
-                  className="mt-5 inline-flex items-center justify-center w-full py-2.5 rounded-xl bg-banff-coral text-white font-extrabold text-sm hover:opacity-95 transition-opacity"
+                <Link
+                  to="/services/pet-care"
+                  className="mt-5 inline-flex items-center justify-center gap-1.5 w-full py-2.5 rounded-xl bg-banff-coral text-white font-extrabold text-sm hover:opacity-95 transition-opacity"
                 >
-                  반려동물 집중 견적 문의
-                </a>
+                  <span>펫 케어 상세 및 견적</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
               </article>
 
               {/* 카드 3: 상업·숙박 B2B */}
@@ -407,12 +428,13 @@ export function HomePage() {
                     </li>
                   </ul>
                 </div>
-                <a
-                  href="#quote"
-                  className="mt-5 inline-flex items-center justify-center w-full py-2.5 rounded-xl bg-white border border-banff-navy/20 text-banff-navy font-bold text-sm hover:bg-banff-navy hover:text-white transition-colors"
+                <Link
+                  to="/services/b2b"
+                  className="mt-5 inline-flex items-center justify-center gap-1.5 w-full py-2.5 rounded-xl bg-white border border-banff-navy/20 text-banff-navy font-bold text-sm hover:bg-banff-navy hover:text-white transition-colors"
                 >
-                  B2B 정기·대량 견적 요청
-                </a>
+                  <span>B2B 서비스 상세 및 견적</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
               </article>
             </div>
           </div>
@@ -466,7 +488,7 @@ export function HomePage() {
             </div>
 
             <p className="mt-3 text-xs text-slate-600 px-1">
-              * 2개 품목 이상 동시 신청 시 <strong>세트 10% 추가 할인</strong> 적용 · 사진 전송 시 정확한 확정 견적 안내
+              * 2개 품목 이상 동시 신청 시 <strong>세트 10% 추가 할인</strong> 적용 · 희망 예산에 맞춘 작업 범위(단면·부분 집중) 조율 상담 가능
             </p>
           </div>
         </section>
@@ -662,11 +684,30 @@ export function HomePage() {
                 );
               })}
             </div>
+
+            <div className="mt-8 text-center">
+              <Link
+                to="/cases"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-banff-navy text-white font-extrabold text-sm hover:bg-banff-sky transition-colors shadow-xs"
+              >
+                <span>지역별·증상별 실제 케어 사례 전체 보기</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
         </section>
 
         {/* =========================================================
-            SECTION 7: Web3Forms 무료 이메일 견적 신청 폼 (AI 에이전트 자동 입력 최적화)
+            SECTION 6.5: 실시간 예상 견적 계산기
+           ========================================================= */}
+        <section id="calculator" className="py-14 sm:py-18 bg-banff-ice border-t border-banff-mint/60">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6">
+            <BanffQuoteCalculator onApplyQuote={fillQuoteForm} />
+          </div>
+        </section>
+
+        {/* =========================================================
+            SECTION 7: Web3Forms 무료 이메일 견적 신청 폼 (AI 에이전트 자동 입력 & 예산 조율 최적화)
            ========================================================= */}
         <section id="quote" aria-label="무료 온라인 견적 및 방문 일정 예약 폼" className="py-14 sm:py-18 bg-banff-navy text-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6">
@@ -678,7 +719,7 @@ export function HomePage() {
                 무료 온라인 견적 및 방문 문의
               </h2>
               <p className="text-sm text-slate-200 mt-2">
-                피클(Pickle) 등 AI 개인 비서의 대리 접수 및 전화 문의도 동일하게 지원합니다.
+                표준 정찰제 접수 또는 희망 예산에 맞춘 작업 범위 조율 문의를 남겨주시면 담당 지점에서 연락드립니다.
               </p>
             </div>
 
@@ -800,6 +841,35 @@ export function HomePage() {
                     </div>
                   </div>
 
+                  {/* 희망 예산대 및 작업 범위 조율 선택 */}
+                  <div>
+                    <label htmlFor="quote-budget" className="block text-xs font-extrabold text-banff-navy mb-1">
+                      희망 예산대 (선택 · 예산에 맞춘 작업 범위 조율 가능)
+                    </label>
+                    <select
+                      id="quote-budget"
+                      name="budget_preference"
+                      aria-label="희망 예산대 선택"
+                      className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-banff-sky"
+                    >
+                      <option value="표준 정찰제 예상 금액대로 진행">
+                        표준 정찰제 예상 금액대로 진행 (2인 1조 풀공정)
+                      </option>
+                      <option value="10만 원 이하 예산 맞춤 조율 희망">
+                        10만 원 이하 예산 맞춤 조율 희망 (단면·부분 집중 케어 등)
+                      </option>
+                      <option value="10~15만 원대 예산 맞춤 조율 희망">
+                        10~15만 원대 예산 맞춤 조율 희망
+                      </option>
+                      <option value="15~20만 원대 예산 맞춤 조율 희망">
+                        15~20만 원대 예산 맞춤 조율 희망
+                      </option>
+                      <option value="타사 견적과 비교 상담 희망">
+                        타사 견적과 비교·공정 상담 희망
+                      </option>
+                    </select>
+                  </div>
+
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
                       <label htmlFor="quote-date" className="block text-xs font-extrabold text-banff-navy mb-1">
@@ -824,7 +894,7 @@ export function HomePage() {
                         className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-banff-sky"
                       >
                         <option value="시간 무관 (빠른 일정 우선)">시간 무관 (빠른 일정 우선)</option>
-                        <option value="오전 (09:00 ~ 12:00)">오전 (09:00 ~ 12:00)</option>
+                        <option value="오전 (10:00 ~ 12:00)">오전 (10:00 ~ 12:00)</option>
                         <option value="오후 (13:00 ~ 17:00)">오후 (13:00 ~ 17:00)</option>
                         <option value="저녁 (18:00 ~ 21:00)">저녁 (18:00 ~ 21:00)</option>
                         <option value="B2B 야간·새벽 (21:00 이후)">B2B 야간·새벽 (매장 마감 후)</option>
@@ -840,8 +910,8 @@ export function HomePage() {
                       id="quote-message"
                       name="message"
                       aria-label="상세 오염 내용 및 요청사항"
-                      rows={3}
-                      placeholder="예: 퀸 매트리스 오염 얼룩 케어, 주차 가능합니다."
+                      rows={4}
+                      placeholder="예: 퀸 매트리스 오염 얼룩 케어, 희망 예산 10만 원 선에서 상담 원합니다."
                       className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-banff-sky"
                     />
                   </div>
@@ -969,11 +1039,11 @@ export function HomePage() {
               {/* 하단 액션 버튼 */}
               <div className="flex flex-col sm:flex-row gap-2.5 pt-2 border-t border-slate-200">
                 <a
-                  href="#quote"
+                  href="#calculator"
                   onClick={() => setSelectedReport(null)}
                   className="flex-1 py-3 px-5 rounded-xl bg-banff-coral text-white font-extrabold text-sm text-center"
                 >
-                  동일 증상 무료 견적 신청하기
+                  동일 증상 예상 견적 계산하기
                 </a>
                 {selectedReport.blogUrl && (
                   <a
@@ -992,8 +1062,8 @@ export function HomePage() {
         </div>
       )}
 
-      {/* 푸터 */}
-      <footer className="bg-slate-900 text-slate-300 py-10 text-xs sm:text-sm">
+            {/* 푸터 */}
+            <footer className="bg-slate-900 text-slate-300 py-10 text-xs sm:text-sm">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-6 items-start">
           <div className="space-y-1.5">
             <p className="text-base font-extrabold text-white">
@@ -1011,7 +1081,7 @@ export function HomePage() {
             <p className="text-white font-bold">
               대표 상담: {SITE_CONFIG.phoneDisplay} / {SITE_CONFIG.phoneSubDisplay}
             </p>
-            <p>상담 시간: 평일·주말 08:00 ~ 22:00 (B2B 야간 작업 사전 예약 가능)</p>
+            <p>상담 시간: 매일 10:00 ~ 22:00 (B2B 야간 작업 사전 예약 가능)</p>
           </div>
         </div>
       </footer>
