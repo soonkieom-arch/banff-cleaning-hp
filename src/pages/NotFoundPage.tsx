@@ -6,9 +6,10 @@ import { useSeoMeta } from '../hooks/useSeoMeta';
 
 export function NotFoundPage() {
   useSeoMeta({
-    title: '페이지를 찾을 수 없습니다 | 밴프클리닝',
+    title: '페이지를 찾을 수 없습니다 (404) | 밴프클리닝',
     description: '요청하신 페이지를 찾을 수 없습니다. 밴프클리닝 홈 또는 실시간 예상 견적 계산기를 이용해 주세요.',
     path: '/404',
+    noindex: true,
   });
 
   return (

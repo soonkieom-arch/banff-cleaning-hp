@@ -19,13 +19,18 @@
 - 상담 운영 시간: 매일 10:00 ~ 22:00 (B2B 카페·숙박·오피스 야간·새벽 작업 사전 예약 가능)
 - 출장 권역: 서울특별시 전 지역, 인천광역시, 경기도 전 지역 (강동·하남·송파·김포·일산·고양·부천 등 수도권 전역)
 
-## 2. 품목별 전용 상세 페이지 및 가이드 (AI 조회용 URL)
+## 2. 품목별 전용 상세 페이지 및 홈케어 가이드 (AI 조회용 URL)
 - 침대 매트리스 습식·고온 스팀 클리닝: https://banffcleaning.co.kr/services/mattress
 - 패브릭·아쿠아클린·천연가죽 소파 클리닝: https://banffcleaning.co.kr/services/sofa
 - 반려동물(강아지·고양이) 소변 바이오 케어: https://banffcleaning.co.kr/services/pet-care
 - 카페 의자·숙박업소·오피스 B2B 정기 케어: https://banffcleaning.co.kr/services/b2b
 - 지역별·증상별 실제 방문 케어 사례 리포트: https://banffcleaning.co.kr/cases
-- 홈케어 관리 가이드 블로그: https://banffcleaning.co.kr/blog
+- 홈케어 관리 가이드 블로그 목록: https://banffcleaning.co.kr/blog
+  - 서울 천호동 패브릭 침대 프레임 및 매트리스 습식 케어 후기 (패브릭 프레임·매트리스 땀 얼룩·각질 4단계 습식 추출 사례): https://banffcleaning.co.kr/blog/cheonho-fabric-bed-frame-mattress-care
+  - 겨울철 전기장판·온수매트 사용 시 매트리스 진드기·습기 관리법 (온열매트 결로·집먼지진드기 예방 및 주기적 스팀 관리법): https://banffcleaning.co.kr/blog/winter-electric-blanket-mattress-care
+  - 고양이 토사물·소변 패브릭 소파 얼룩과 암모니아 냄새 제거 공정 (요산 결정 바이오 효소 분해 및 심부 반복 헹굼 추출 공정): https://banffcleaning.co.kr/blog/cat-vomit-urine-sofa-care
+  - 사무용·카페 패브릭 의자 땀·커피 얼룩 심부 습식 클리닝 사례 (10석 이상 개당 12,000원 B2B 의자 일괄 습식 세척 사례): https://banffcleaning.co.kr/blog/fabric-office-chair-deep-cleaning
+  - 남양주 다산동 거실 대형 카펫·러그 미세먼지·얼룩 습식 세척 (대형 거실 러그 현장 방문 건식 집진·습식 추출 사례): https://banffcleaning.co.kr/blog/dasan-carpet-deep-cleaning
 - 개인정보처리방침: https://banffcleaning.co.kr/privacy
 
 ## 3. 표준 정찰제 가격표 (VAT 별도)

@@ -9,7 +9,7 @@ export function PrivacyPage() {
   useSeoMeta({
     title: '개인정보처리방침 | 밴프클리닝 (BANFF CLEANING)',
     description:
-      '밴프클리닝 온라인 견적 신청 및 방문 케어 상담을 위한 개인정보 수집·이용·보유·파기 기준 안내입니다.',
+      '밴프클리닝 온라인 견적 신청 및 방문 케어 상담을 위한 개인정보 수집·이용·보유·파기 절차 및 정보주체 권리 안내입니다.',
     path: '/privacy',
   });
 
@@ -43,10 +43,14 @@ export function PrivacyPage() {
           </section>
 
           <section className="p-5 rounded-2xl border border-slate-200 bg-white space-y-2 text-sm leading-relaxed">
-            <h2 className="font-extrabold text-banff-navy text-base">2. 개인정보의 보유 및 이용 기간</h2>
+            <h2 className="font-extrabold text-banff-navy text-base">2. 개인정보의 보유 기간 및 파기 절차·방법</h2>
             <p className="text-slate-700">
-              수집된 개인정보는 <strong>견적 상담 및 방문 케어 서비스 완료 후 6개월간 보관 후 지체 없이 파기</strong>합니다. 단, 전자상거래 등에서의 소비자보호에 관한 법률 등 관계 법령에 따라 보존할 필요가 있는 경우 해당 법령에서 정한 기간 동안 보관합니다.
+              수집된 개인정보는 <strong>견적 상담 및 방문 케어 서비스 완료 후 6개월간 보관 후 지체 없이 파기</strong>합니다. 단, 관계 법령에 따라 보존할 필요가 있는 경우 해당 법령이 정한 기간 동안 보관합니다.
             </p>
+            <ul className="list-disc pl-5 space-y-1 text-slate-700">
+              <li><strong>파기 절차:</strong> 보유 기간이 경과하거나 처리 목적이 달성된 개인정보는 내부 확인 후 즉시 파기 대상으로 선정하여 삭제합니다.</li>
+              <li><strong>파기 방법:</strong> 전자적 파일 형태로 저장된 개인정보는 기록을 재생할 수 없는 기술적 방법을 사용하여 영구 삭제하며, 종이 문서에 출력된 개인정보는 분쇄기로 분쇄하거나 소각하여 파기합니다.</li>
+            </ul>
           </section>
 
           <section className="p-5 rounded-2xl border border-slate-200 bg-white space-y-2 text-sm leading-relaxed">
@@ -57,13 +61,26 @@ export function PrivacyPage() {
           </section>
 
           <section className="p-5 rounded-2xl border border-slate-200 bg-white space-y-2 text-sm leading-relaxed">
-            <h2 className="font-extrabold text-banff-navy text-base">4. 정보주체의 권리 및 개인정보 보호책임자</h2>
+            <h2 className="font-extrabold text-banff-navy text-base">4. 쿠키(Cookie) 및 자동 수집 장치의 설치·운영 안내</h2>
             <p className="text-slate-700">
-              고객은 언제든지 자신의 개인정보 열람·정정·삭제·처리정지를 요청할 수 있으며, 아래 연락처로 문의하시면 즉시 조치하겠습니다.
+              회사는 이용자의 개인정보를 추적하거나 맞춤형 광고를 제공하기 위한 별도의 쿠키(Cookie)를 저장·운영하지 않습니다. 다만, 페이지 간 견적 내용 임시 전달을 위해 브라우저 세션 스토리지(sessionStorage)가 일시 사용될 수 있으며 브라우저 종료 시 자동 삭제됩니다.
             </p>
+          </section>
+
+          <section className="p-5 rounded-2xl border border-slate-200 bg-white space-y-2 text-sm leading-relaxed">
+            <h2 className="font-extrabold text-banff-navy text-base">5. 정보주체 및 법정대리인의 권리·의무와 행사 방법</h2>
+            <p className="text-slate-700">
+              고객(정보주체)은 언제든지 자신의 개인정보 열람·정정·삭제·처리정지를 요구할 수 있으며, 정보주체의 법정대리인이나 위임을 받은 대리인을 통해서도 권리를 행사할 수 있습니다. 전화 또는 카카오톡 채널로 요청하시면 본인 확인 후 지체 없이 조치하겠습니다.
+            </p>
+          </section>
+
+          <section className="p-5 rounded-2xl border border-slate-200 bg-white space-y-2 text-sm leading-relaxed">
+            <h2 className="font-extrabold text-banff-navy text-base">6. 개인정보 보호책임자 및 권익침해 구제방법</h2>
             <ul className="list-disc pl-5 space-y-1 text-slate-700">
-              <li><strong>개인정보 보호책임자:</strong> 밴프클리닝 대표</li>
+              <li><strong>개인정보 보호책임자:</strong> 밴프클리닝 대표자</li>
+              <li><strong>사업장 거점:</strong> 경기도 김포시 장기동 (수도권 전역 출장 방문)</li>
               <li><strong>상담 연락처:</strong> {SITE_CONFIG.phoneDisplay} / {SITE_CONFIG.phoneSubDisplay} (매일 10:00 ~ 22:00)</li>
+              <li><strong>권익침해 구제기관:</strong> 개인정보분쟁조정위원회(1833-6972), 개인정보침해신고센터(118), 대검찰청(1301), 경찰청(182)</li>
               <li><strong>시행일자:</strong> 2026년 12월 1일</li>
             </ul>
           </section>
