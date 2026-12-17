@@ -18,10 +18,11 @@
     }
   ],
   "rewrites": [
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
+    { "source": "/blog/:slug", "destination": "/api/blog-meta?slug=:slug" },
     { "source": "/services/:slug", "destination": "/index.html" },
     { "source": "/cases", "destination": "/index.html" },
     { "source": "/blog", "destination": "/index.html" },
-    { "source": "/blog/:slug", "destination": "/index.html" },
     { "source": "/privacy", "destination": "/index.html" },
     { "source": "/admin", "destination": "/index.html" }
   ]
